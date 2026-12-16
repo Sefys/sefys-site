@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sefys — Scripts et MLO pour FiveM</title>
+  <meta name="description" content="Scripts et MLO FiveM soignés, compatibles ESX, QBCore, Qbox et standalone.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#" class="logo">sefys<span>.</span></a>
+      <nav class="links">
+        <a href="#catalogue">Catalogue</a>
+        <a href="#qualite">Qualité</a>
+        <a href="#faq">FAQ</a>
+        <a href="#" id="discord-link">Discord</a>
+      </nav>
+      <button class="cart-btn" id="cart-btn" aria-label="Panier">
+        Panier <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <p class="eyebrow">Ressources FiveM</p>
+      <h1>Des scripts et des MLO<br><em>pensés dans le détail.</em></h1>
+      <p class="lead">Optimisés, propres, compatibles avec votre framework. Prêts à installer, suivis après l'achat.</p>
+      <div class="hero-actions">
+        <a href="#catalogue" class="btn btn-primary">Voir le catalogue</a>
+        <a href="#faq" class="btn btn-ghost">Comment ça marche</a>
+      </div>
+      <ul class="frameworks">
+        <li>ESX</li><li>QBCore</li><li>Qbox</li><li>ox</li><li>Standalone</li>
+      </ul>
+    </section>
+
+    <section id="catalogue" class="wrap section">
+      <div class="section-head">
+        <h2>Catalogue</h2>
+        <div class="tabs" id="tabs" role="tablist"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="qualite" class="wrap section">
+      <div class="section-head"><h2>Ce qui fait la différence</h2></div>
+      <div class="features">
+        <article>
+          <span class="num">01</span>
+          <h3>Performance mesurée</h3>
+          <p>Chaque ressource est testée en jeu et sa consommation est mesurée avant la mise en vente.</p>
+        </article>
+        <article>
+          <span class="num">02</span>
+          <h3>Tous les frameworks</h3>
+          <p>Un pont unique pour ESX, QBCore, Qbox, ox ou sans framework. Rien à réécrire.</p>
+        </article>
+        <article>
+          <span class="num">03</span>
+          <h3>Livraison immédiate</h3>
+          <p>Vos fichiers arrivent dans votre compte Cfx.re (Keymaster) dès le paiement validé.</p>
+        </article>
+        <article>
+          <span class="num">04</span>
+          <h3>Support humain</h3>
+          <p>Une question, un souci d'installation : ouvrez un ticket sur le Discord.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap section">
+      <div class="section-head"><h2>Questions fréquentes</h2></div>
+      <div class="faq">
+        <details>
+          <summary>Comment je reçois mon achat ?</summary>
+          <p>Après le paiement, la ressource est ajoutée à votre compte Cfx.re. Téléchargez-la depuis Keymaster, puis déposez-la dans le dossier resources de votre serveur.</p>
+        </details>
+        <details>
+          <summary>Quels moyens de paiement sont acceptés ?</summary>
+          <p>Le paiement est géré par Tebex, notre revendeur officiel : carte bancaire, PayPal et d'autres moyens selon votre pays.</p>
+        </details>
+        <details>
+          <summary>Mon framework est-il compatible ?</summary>
+          <p>Sauf mention contraire sur la fiche, nos ressources fonctionnent avec ESX, QBCore, Qbox, ox et en standalone.</p>
+        </details>
+        <details>
+          <summary>J'ai un problème, qui contacter ?</summary>
+          <p>Rejoignez notre Discord et ouvrez un ticket : nous vous répondons au plus vite.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a href="#" class="logo small">sefys<span>.</span></a>
+      <p class="muted">Paiements sécurisés par Tebex. Sefys n'est pas affilié à Rockstar Games ni à Cfx.re.</p>
+      <nav class="links small">
+        <a href="#" id="terms-link">CGV</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </footer>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Panier</h3>
+      <button class="icon-btn" id="drawer-close" aria-label="Fermer">×</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-foot">
+      <div class="total"><span>Total</span><strong id="cart-total">0,00 €</strong></div>
+      <button class="btn btn-primary full" id="checkout-btn" disabled>Passer au paiement</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <script src="config.js"></script>
+  <script src="tebex.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
