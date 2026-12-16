@@ -2,7 +2,7 @@
 // TEBEX_TOKEN : le jeton PUBLIC de la boutique (Tebex > Integrations > Headless API).
 // Ne jamais mettre ici une clé privée : ce fichier est visible par tous les visiteurs.
 window.SEFYS = {
-  TEBEX_TOKEN: "",            // vide = mode démo (aperçu du design sans vrais produits)
+  TEBEX_TOKEN: "15krh-fd6f5a01210c8d7f76c002aa3eb1eac4644638f7", // jeton public (vide = mode démo)
   DISCORD_URL: "",            // lien d'invitation Discord
   TERMS_URL: "",              // page CGV
   CURRENCY: "EUR",
