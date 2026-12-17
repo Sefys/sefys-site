@@ -125,7 +125,7 @@
 
   // ---------- Démarrage ----------
   (async () => {
-    try { categories = await loadCatalogue(); }
+    try { categories = (await loadCatalogue()).filter((c) => c.packages.length); }
     catch { categories = []; }
     renderTabs();
     renderGrid();
