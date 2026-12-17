@@ -28,7 +28,7 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 ::selection { background: var(--red); color: var(--text); }
 
-.wrap { width: min(1160px, 100% - 48px); margin-inline: auto; }
+.wrap { width: auto; margin-inline: clamp(24px, 9vw, 180px); }
 .muted { color: var(--muted); }
 .dot { color: var(--red); }
 
