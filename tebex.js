@@ -80,6 +80,7 @@
             summary: clip(stripHtml(p.description)),
             image: p.image || null,
             price: Number(p.total_price ?? p.base_price ?? 0),
+            type: p.type || "single",
           })),
       }));
   }
@@ -100,19 +101,27 @@
     }));
   }
 
+  // Connexion au compte Cfx.re (FiveM) via Tebex : le panier retient le joueur.
+  async function login(returnParam = "connexion=1") {
+    const ident = await basketIdent();
+    const providers = await call(`${ACCOUNT}/baskets/${ident}/auth?returnUrl=${encodeURIComponent(here() + "?" + returnParam)}`);
+    const p = providers.find((x) => /cfx|fivem/i.test(x.name)) || providers[0];
+    if (p?.url) location.href = p.url;
+    else throw new Error("Connexion indisponible");
+  }
+
+  // Déconnexion : on oublie le panier (Tebex lie la connexion au panier).
+  function logout() { localStorage.removeItem(KEY); }
+
   // Paiement : connexion Cfx.re d'abord (exigée par Tebex pour FiveM), puis page de paiement Tebex.
   async function checkout() {
     const b = await current();
     if (!b || !b.packages.length) return;
-    if (!b.username) {
-      const providers = await call(`${ACCOUNT}/baskets/${b.ident}/auth?returnUrl=${encodeURIComponent(here() + "?paiement=1")}`);
-      const p = providers.find((x) => /cfx|fivem/i.test(x.name)) || providers[0];
-      if (p?.url) { location.href = p.url; return; }
-    }
+    if (!b.username) { await login("paiement=1"); return; }
     if (b.checkout) location.href = b.checkout;
   }
 
-  window.Tebex = { listCategories, current, add, remove, checkout };
+  window.Tebex = { listCategories, current, add, remove, checkout, login, logout };
 
   // Retour de la connexion Cfx.re : on enchaîne directement sur le paiement.
   const qs = new URLSearchParams(location.search);
@@ -120,6 +129,7 @@
     history.replaceState(null, "", location.pathname);
     current().then((b) => b?.username && b.checkout && (location.href = b.checkout));
   }
+  if (qs.get("connexion") === "1") history.replaceState(null, "", location.pathname);
   if (qs.get("merci") === "1") {
     localStorage.removeItem(KEY);
     history.replaceState(null, "", location.pathname);

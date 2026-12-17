@@ -7,7 +7,12 @@
   const DEMO = !cfg.TEBEX_TOKEN;
 
   // Liens configurables
-  if (cfg.DISCORD_URL) $("#discord-link").href = cfg.DISCORD_URL;
+  // Réseaux : lien caché tant qu'il n'est pas renseigné dans config.js
+  [["#discord-link", cfg.DISCORD_URL], ["#youtube-link", cfg.YOUTUBE_URL]].forEach(([sel, url]) => {
+    const a = $(sel);
+    if (url) a.href = url; else a.hidden = true;
+  });
+  if (!cfg.DISCORD_URL && !cfg.YOUTUBE_URL) document.querySelector(".nav-sep").hidden = true;
   if (cfg.TERMS_URL) $("#terms-link").href = cfg.TERMS_URL;
 
   // ---------- Données ----------
@@ -23,7 +28,9 @@
   ];
 
   let categories = [];
-  let active = "all";
+  let active = "all";     // onglet de catégorie
+  let mode = "all";       // all | mapping | subs (menu du haut)
+  let query = "";         // recherche
 
   async function loadCatalogue() {
     if (DEMO) return DEMO_CATEGORIES();
@@ -33,15 +40,21 @@
   // ---------- Rendu ----------
   function renderTabs() {
     const tabs = [{ id: "all", name: T("cat.all") }, ...categories.map((c) => ({ id: c.id, name: c.name }))];
+    const label = mode === "mapping" ? T("filter.mapping") : mode === "subs" ? T("filter.subs") : T("cat.title");
+    $("#catalogue h2").textContent = label;
     $("#tabs").innerHTML = tabs
       .map((t) => `<button class="tab" role="tab" aria-selected="${t.id == active}" data-id="${esc(t.id)}">${esc(t.name)}</button>`)
       .join("");
   }
 
   function renderGrid() {
+    const q = query.trim().toLowerCase();
     const items = categories
       .filter((c) => active === "all" || c.id == active)
-      .flatMap((c) => c.packages.map((p) => ({ ...p, category: c.name })));
+      .filter((c) => mode !== "mapping" || /mlo|map/i.test(c.name))
+      .flatMap((c) => c.packages.map((p) => ({ ...p, category: c.name })))
+      .filter((p) => mode !== "subs" || p.type === "subscription")
+      .filter((p) => !q || `${p.name} ${p.summary ?? p.description ?? ""} ${p.category}`.toLowerCase().includes(q));
 
     let html = items.map((p) => `
       <article class="card reveal">
@@ -59,8 +72,9 @@
         </div>
       </article>`).join("");
 
+    const empty = q ? "search.none" : mode === "mapping" ? "filter.mapping.none" : mode === "subs" ? "filter.subs.none" : "cat.soon";
+    if (!items.length) html = `<p class="notice">${esc(T(empty))}</p>`;
     if (DEMO) html += `<p class="notice">${esc(T("cat.demo"))}</p>`;
-    else if (!items.length) html = `<p class="notice">${esc(T("cat.soon"))}</p>`;
     $("#grid").innerHTML = html;
     observeReveal();
   }
@@ -116,6 +130,86 @@
 
   $("#checkout-btn").addEventListener("click", () => window.Tebex.checkout());
 
+  // ---------- Barre du haut ----------
+  const setCurrent = (key) => document.querySelectorAll("#menu [data-nav]").forEach((a) =>
+    a.dataset.nav === key ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  const closeMenus = () => {
+    document.querySelectorAll(".dropdown.open").forEach((d) => d.classList.remove("open"));
+    $("#lang-btn").setAttribute("aria-expanded", "false");
+    document.body.classList.remove("menu-open");
+    $("#burger").setAttribute("aria-expanded", "false");
+  };
+
+  document.querySelectorAll("[data-nav]").forEach((a) => a.addEventListener("click", (e) => {
+    const key = a.dataset.nav;
+    closeMenus();
+    if (key === "home") { e.preventDefault(); mode = "all"; window.scrollTo({ top: 0, behavior: "smooth" }); }
+    if (key === "mapping" || key === "subs") { mode = key; active = "all"; }
+    if (key === "help") mode = "all";
+    setCurrent(key);
+    renderTabs(); renderGrid();
+  }));
+
+  // Surlignage selon la zone visible
+  const spy = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((en) => {
+    if (!en.isIntersecting) return;
+    const id = en.target.id;
+    if (id === "faq") setCurrent("help");
+    else if (id === "catalogue") setCurrent(mode === "all" ? "home" : mode);
+    else setCurrent("home");
+  }), { rootMargin: "-45% 0px -50% 0px" }) : null;
+  ["accueil", "catalogue", "qualite", "faq"].forEach((id) => { const el = document.getElementById(id); el && spy?.observe(el); });
+
+  // Recherche
+  const panel = $("#search-panel"), input = $("#search-input");
+  $("#search-btn").addEventListener("click", () => {
+    const open = !panel.classList.contains("open");
+    closeMenus();
+    panel.classList.toggle("open", open);
+    if (open) setTimeout(() => input.focus(), 50);
+  });
+  $("#search-close").addEventListener("click", () => { panel.classList.remove("open"); input.value = ""; query = ""; renderGrid(); });
+  input.addEventListener("input", () => {
+    query = input.value;
+    renderGrid();
+    if (query) document.getElementById("catalogue").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // Langue (globe)
+  $("#lang-btn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    const d = $("#lang-drop"), open = !d.classList.contains("open");
+    closeMenus(); d.classList.toggle("open", open);
+    $("#lang-btn").setAttribute("aria-expanded", String(open));
+  });
+  $("#lang-drop").addEventListener("click", () => closeMenus());
+
+  // Connexion Cfx.re
+  let user = null;
+  function renderUser() {
+    const label = $("#login-label");
+    if (user) { label.removeAttribute("data-i18n"); label.textContent = user; $("#login-btn").classList.add("logged"); }
+    else { label.setAttribute("data-i18n", "nav.login"); label.textContent = T("nav.login"); $("#login-btn").classList.remove("logged"); }
+  }
+  $("#login-btn").addEventListener("click", async (e) => {
+    e.stopPropagation();
+    if (user) { const d = $("#login-drop"), open = !d.classList.contains("open"); closeMenus(); d.classList.toggle("open", open); return; }
+    if (DEMO) return;
+    $("#login-btn").disabled = true;
+    try { await window.Tebex.login(); }
+    catch { alert(T("err.login")); $("#login-btn").disabled = false; }
+  });
+  $("#logout-btn").addEventListener("click", () => { window.Tebex.logout(); user = null; closeMenus(); renderUser(); renderCart(null); });
+
+  // Menu mobile
+  $("#burger").addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = !document.body.classList.contains("menu-open");
+    closeMenus(); document.body.classList.toggle("menu-open", open);
+    $("#burger").setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".dropdown, .menu")) closeMenus(); });
+
   // ---------- Apparition au défilement ----------
   const io = "IntersectionObserver" in window
     ? new IntersectionObserver((es) => es.forEach((en) => en.isIntersecting && (en.target.classList.add("in"), io.unobserve(en.target))), { threshold: 0.12 })
@@ -132,7 +226,10 @@
     catch { categories = []; }
     renderTabs();
     renderGrid();
-    renderCart(DEMO ? null : await window.Tebex.current().catch(() => null));
+    const basket = DEMO ? null : await window.Tebex.current().catch(() => null);
+    user = basket?.username || null;
+    renderUser();
+    renderCart(basket);
   })();
 
   // Changement de langue : on redessine ce qui est généré par le script
@@ -141,5 +238,6 @@
     renderTabs();
     renderGrid();
     renderCart(lastBasket);
+    renderUser();
   });
 })();

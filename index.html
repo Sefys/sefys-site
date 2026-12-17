@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <!-- Choix de la langue à la première visite -->
@@ -34,29 +34,71 @@
 
   <div class="bg-mark" aria-hidden="true"></div>
 
-  <header class="nav">
+  <header class="nav" id="top">
     <div class="wrap nav-inner">
-      <a href="#" class="logo" aria-label="sefys studio"><img src="assets/logo-wordmark.png?v=3" alt="sefys studio" width="808" height="408"></a>
-      <nav class="links">
-        <a href="#catalogue" data-i18n="nav.catalogue">Catalogue</a>
-        <a href="#qualite" data-i18n="nav.quality">Qualité</a>
-        <a href="#faq" data-i18n="nav.faq">FAQ</a>
-        <a href="#" id="discord-link">Discord</a>
-      </nav>
-      <div class="nav-right">
-        <div class="lang-switch" role="group" data-i18n-aria="lang.switch">
-          <button data-lang-btn="fr">FR</button>
-          <button data-lang-btn="en">EN</button>
+      <div class="nav-left">
+        <a href="#" class="logo" aria-label="sefys studio" data-nav="home"><img src="assets/logo-wordmark.png?v=3" alt="sefys studio" width="808" height="408"></a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <div class="socials">
+          <a href="#" id="youtube-link" class="social" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          </a>
+          <a href="#" id="discord-link" class="social" target="_blank" rel="noopener" aria-label="Discord">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4A20.4 20.4 0 0 0 .2 18.1a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a12.9 12.9 0 0 1-2 1l1.3 2a19.8 19.8 0 0 0 6-3 20.3 20.3 0 0 0-3.7-13.7zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>
+          </a>
         </div>
-        <button class="cart-btn" id="cart-btn" data-i18n-aria="nav.cart">
+      </div>
+
+      <nav class="menu" id="menu">
+        <a href="#" data-nav="home" data-i18n="nav.home" aria-current="page">Accueil</a>
+        <a href="#catalogue" data-nav="mapping" data-i18n="nav.mapping">Mapping</a>
+        <a href="#catalogue" data-nav="subs" data-i18n="nav.subs">Abonnements</a>
+        <a href="#faq" data-nav="help" data-i18n="nav.help">Aide</a>
+      </nav>
+
+      <div class="nav-right">
+        <button class="round-btn" id="search-btn" data-i18n-aria="nav.search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+        <div class="lang-menu">
+          <button class="round-btn" id="lang-btn" data-i18n-aria="lang.switch" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5s1.3-6.9 3.9-9.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <div class="dropdown" id="lang-drop">
+            <button data-lang-btn="fr"><span class="code">FR</span> Français</button>
+            <button data-lang-btn="en"><span class="code">EN</span> English</button>
+          </div>
+        </div>
+        <div class="login-menu">
+          <button class="pill-btn" id="login-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="login-label" data-i18n="nav.login">Connexion</span>
+          </button>
+          <div class="dropdown" id="login-drop">
+            <button id="logout-btn" data-i18n="nav.logout">Se déconnecter</button>
+          </div>
+        </div>
+        <button class="basket-btn" id="cart-btn" data-i18n-aria="nav.cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 8V7a5 5 0 0 1 10 0v1h2.2a1 1 0 0 1 1 .9l1 11a2 2 0 0 1-2 2.1H4.8a2 2 0 0 1-2-2.1l1-11a1 1 0 0 1 1-.9H7zm2 0h6V7a3 3 0 0 0-6 0v1z"/></svg>
           <span data-i18n="nav.cart">Panier</span> <span class="cart-count" id="cart-count">0</span>
         </button>
+        <button class="round-btn burger" id="burger" data-i18n-aria="nav.menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-panel" id="search-panel">
+      <div class="wrap search-inner">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <input type="search" id="search-input" data-i18n-ph="search.placeholder" placeholder="Rechercher une ressource…" autocomplete="off">
+        <button class="icon-btn" id="search-close" data-i18n-aria="cart.close">×</button>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero wrap">
+    <section class="hero wrap" id="accueil">
       <h1 class="wordmark"><img src="assets/logo-wordmark.png?v=3" alt="sefys studio" width="808" height="408"></h1>
       <p class="tagline" data-i18n="hero.tagline">MLO · Scripts · Ressources FiveM</p>
       <p class="lead" data-i18n="hero.lead">Des créations pensées dans le détail : optimisées, propres, compatibles avec votre framework. Prêtes à installer, suivies après l'achat.</p>
@@ -150,9 +192,9 @@
   </aside>
   <div class="scrim" id="scrim"></div>
 
-  <script src="config.js?v=5"></script>
-  <script src="i18n.js?v=5"></script>
-  <script src="tebex.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="config.js?v=6"></script>
+  <script src="i18n.js?v=6"></script>
+  <script src="tebex.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

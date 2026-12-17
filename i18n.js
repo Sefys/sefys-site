@@ -5,6 +5,21 @@
     fr: {
       "meta.title": "sefys studio — MLO, scripts et ressources FiveM",
       "meta.desc": "MLO, scripts et ressources FiveM soignés, compatibles ESX, QBCore, Qbox et standalone.",
+      "nav.home": "Accueil",
+      "nav.mapping": "Mapping",
+      "nav.subs": "Abonnements",
+      "nav.help": "Aide",
+      "nav.search": "Rechercher",
+      "nav.login": "Connexion",
+      "nav.logout": "Se déconnecter",
+      "nav.menu": "Menu",
+      "search.placeholder": "Rechercher une ressource…",
+      "search.none": "Aucune ressource ne correspond à votre recherche.",
+      "filter.mapping": "Mapping",
+      "filter.subs": "Abonnements",
+      "filter.mapping.none": "Nos premiers MLO arrivent bientôt.",
+      "filter.subs.none": "Aucun abonnement pour le moment.",
+      "err.login": "Connexion impossible pour le moment. Réessayez plus tard.",
       "nav.catalogue": "Catalogue",
       "nav.quality": "Qualité",
       "nav.faq": "FAQ",
@@ -56,6 +71,21 @@
     en: {
       "meta.title": "sefys studio — FiveM MLOs, scripts and resources",
       "meta.desc": "Polished FiveM MLOs, scripts and resources, compatible with ESX, QBCore, Qbox and standalone.",
+      "nav.home": "Home",
+      "nav.mapping": "Mapping",
+      "nav.subs": "Subscriptions",
+      "nav.help": "Help",
+      "nav.search": "Search",
+      "nav.login": "Login",
+      "nav.logout": "Log out",
+      "nav.menu": "Menu",
+      "search.placeholder": "Search for a resource…",
+      "search.none": "No resource matches your search.",
+      "filter.mapping": "Mapping",
+      "filter.subs": "Subscriptions",
+      "filter.mapping.none": "Our first MLOs are coming soon.",
+      "filter.subs.none": "No subscriptions yet.",
+      "err.login": "Login is unavailable right now. Please try again later.",
       "nav.catalogue": "Catalogue",
       "nav.quality": "Quality",
       "nav.faq": "FAQ",
@@ -118,6 +148,7 @@
     document.title = t("meta.title");
     document.querySelector('meta[name="description"]')?.setAttribute("content", t("meta.desc"));
     document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+    document.querySelectorAll("[data-i18n-ph]").forEach((el) => el.setAttribute("placeholder", t(el.dataset.i18nPh)));
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
     document.querySelectorAll("[data-lang-btn]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.langBtn === lang)));
     document.dispatchEvent(new CustomEvent("langchange", { detail: lang }));
