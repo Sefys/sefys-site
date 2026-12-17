@@ -34,12 +34,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Grand « S. » en filigrane, comme sur la bannière */
 .bg-mark {
-  position: absolute; top: -6vw; right: -8vw; z-index: -1;
-  font-family: var(--display); font-weight: 700;
-  font-size: clamp(420px, 62vw, 980px); line-height: 1; letter-spacing: -0.06em;
-  color: var(--surface); user-select: none; pointer-events: none;
+  position: absolute; top: 40px; right: -6vw; z-index: -1;
+  width: min(820px, 60vw); aspect-ratio: 338 / 264;
+  background: var(--surface);
+  -webkit-mask: url("assets/mark.png?v=3") center / contain no-repeat;
+          mask: url("assets/mark.png?v=3") center / contain no-repeat;
+  pointer-events: none;
 }
-.bg-mark span { color: var(--surface); }
 
 /* Navigation */
 .nav {
@@ -49,12 +50,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border-bottom: 1px solid var(--line);
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-.logo {
-  font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.04em;
-  display: inline-flex; align-items: baseline;
-}
-.logo-sub { color: var(--red); margin-left: 6px; }
-.logo.small { font-size: 18px; }
+.logo { display: inline-flex; align-items: center; }
+.logo img { height: 40px; width: auto; display: block; }
+.logo.small img { height: 34px; }
 .links { display: flex; gap: 30px; font-size: 14px; color: var(--muted); }
 .links a { transition: color .2s; }
 .links a:hover { color: var(--text); }
@@ -78,13 +76,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   content: ""; position: absolute; left: 0; bottom: 0;
   width: min(420px, 40%); height: 4px; background: var(--red);
 }
-.wordmark {
-  font-family: var(--display); font-weight: 700;
-  font-size: clamp(72px, 13vw, 168px); line-height: 0.82; letter-spacing: -0.055em;
-  display: flex; flex-direction: column;
-}
-.wm-top { padding-left: 0.32em; }
-.wm-bottom { color: var(--red); }
+.wordmark { line-height: 0; }
+.wordmark img { width: min(560px, 82vw); height: auto; display: block; }
 .tagline {
   margin-top: 40px;
   font-family: var(--display); font-weight: 500; font-size: 15px;
@@ -228,12 +221,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 @media (max-width: 640px) {
   .links:not(.small) { display: none; }
-  .logo-sub { display: none; }
   .hero { padding: 80px 0 80px; }
   .tagline { letter-spacing: 0.2em; font-size: 12px; }
   .features { grid-template-columns: 1fr; }
   .section { padding: 72px 0; }
-  .bg-mark { top: 4vw; right: -30vw; font-size: 520px; }
+  .bg-mark { top: 60px; right: -30vw; width: 420px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
