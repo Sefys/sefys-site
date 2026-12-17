@@ -123,6 +123,6 @@
   if (qs.get("merci") === "1") {
     localStorage.removeItem(KEY);
     history.replaceState(null, "", location.pathname);
-    window.addEventListener("DOMContentLoaded", () => alert("Merci pour votre achat ! Votre ressource arrive dans votre compte Cfx.re (Keymaster)."));
+    window.addEventListener("DOMContentLoaded", () => alert(window.I18N ? window.I18N.t("thanks") : "Merci pour votre achat !"));
   }
 })();

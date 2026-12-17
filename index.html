@@ -17,34 +17,52 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
+  <!-- Choix de la langue à la première visite -->
+  <div class="lang-gate" id="lang-gate" role="dialog" aria-modal="true" aria-label="Langue / Language">
+    <div class="lang-gate-inner">
+      <img src="assets/logo-wordmark.png?v=3" alt="sefys studio" class="lang-gate-logo" width="808" height="408">
+      <p class="lang-gate-title">Choisissez votre langue <span>·</span> Choose your language</p>
+      <div class="lang-gate-buttons">
+        <button class="lang-choice" data-lang-btn="fr"><span class="code">FR</span><span>Français</span></button>
+        <button class="lang-choice" data-lang-btn="en"><span class="code">EN</span><span>English</span></button>
+      </div>
+    </div>
+  </div>
+
   <div class="bg-mark" aria-hidden="true"></div>
 
   <header class="nav">
     <div class="wrap nav-inner">
       <a href="#" class="logo" aria-label="sefys studio"><img src="assets/logo-wordmark.png?v=3" alt="sefys studio" width="808" height="408"></a>
       <nav class="links">
-        <a href="#catalogue">Catalogue</a>
-        <a href="#qualite">Qualité</a>
-        <a href="#faq">FAQ</a>
+        <a href="#catalogue" data-i18n="nav.catalogue">Catalogue</a>
+        <a href="#qualite" data-i18n="nav.quality">Qualité</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
         <a href="#" id="discord-link">Discord</a>
       </nav>
-      <button class="cart-btn" id="cart-btn" aria-label="Panier">
-        Panier <span class="cart-count" id="cart-count">0</span>
-      </button>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" data-i18n-aria="lang.switch">
+          <button data-lang-btn="fr">FR</button>
+          <button data-lang-btn="en">EN</button>
+        </div>
+        <button class="cart-btn" id="cart-btn" data-i18n-aria="nav.cart">
+          <span data-i18n="nav.cart">Panier</span> <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="hero wrap">
       <h1 class="wordmark"><img src="assets/logo-wordmark.png?v=3" alt="sefys studio" width="808" height="408"></h1>
-      <p class="tagline">MLO · Scripts · Ressources FiveM</p>
-      <p class="lead">Des créations pensées dans le détail : optimisées, propres, compatibles avec votre framework. Prêtes à installer, suivies après l'achat.</p>
+      <p class="tagline" data-i18n="hero.tagline">MLO · Scripts · Ressources FiveM</p>
+      <p class="lead" data-i18n="hero.lead">Des créations pensées dans le détail : optimisées, propres, compatibles avec votre framework. Prêtes à installer, suivies après l'achat.</p>
       <div class="hero-actions">
-        <a href="#catalogue" class="btn btn-primary">Voir le catalogue</a>
-        <a href="#faq" class="btn btn-ghost">Comment ça marche</a>
+        <a href="#catalogue" class="btn btn-primary" data-i18n="hero.cta">Voir le catalogue</a>
+        <a href="#faq" class="btn btn-ghost" data-i18n="hero.how">Comment ça marche</a>
       </div>
       <ul class="frameworks">
         <li>ESX</li><li>QBCore</li><li>Qbox</li><li>ox</li><li>Standalone</li>
@@ -53,56 +71,56 @@
 
     <section id="catalogue" class="wrap section">
       <div class="section-head">
-        <h2>Catalogue</h2>
+        <h2 data-i18n="cat.title">Catalogue</h2>
         <div class="tabs" id="tabs" role="tablist"></div>
       </div>
       <div class="grid" id="grid"></div>
     </section>
 
     <section id="qualite" class="wrap section">
-      <div class="section-head"><h2>Ce qui fait la différence</h2></div>
+      <div class="section-head"><h2 data-i18n="q.title">Ce qui fait la différence</h2></div>
       <div class="features">
         <article>
           <span class="num">01</span>
-          <h3>Performance mesurée</h3>
-          <p>Chaque ressource est testée en jeu et sa consommation est mesurée avant la mise en vente.</p>
+          <h3 data-i18n="q.1.t">Performance mesurée</h3>
+          <p data-i18n="q.1.p">Chaque ressource est testée en jeu et sa consommation est mesurée avant la mise en vente.</p>
         </article>
         <article>
           <span class="num">02</span>
-          <h3>Tous les frameworks</h3>
-          <p>Un pont unique pour ESX, QBCore, Qbox, ox ou sans framework. Rien à réécrire.</p>
+          <h3 data-i18n="q.2.t">Tous les frameworks</h3>
+          <p data-i18n="q.2.p">Un pont unique pour ESX, QBCore, Qbox, ox ou sans framework. Rien à réécrire.</p>
         </article>
         <article>
           <span class="num">03</span>
-          <h3>Livraison immédiate</h3>
-          <p>Vos fichiers arrivent dans votre compte Cfx.re (Keymaster) dès le paiement validé.</p>
+          <h3 data-i18n="q.3.t">Livraison immédiate</h3>
+          <p data-i18n="q.3.p">Vos fichiers arrivent dans votre compte Cfx.re (Keymaster) dès le paiement validé.</p>
         </article>
         <article>
           <span class="num">04</span>
-          <h3>Support humain</h3>
-          <p>Une question, un souci d'installation : ouvrez un ticket sur le Discord.</p>
+          <h3 data-i18n="q.4.t">Support humain</h3>
+          <p data-i18n="q.4.p">Une question, un souci d'installation : ouvrez un ticket sur le Discord.</p>
         </article>
       </div>
     </section>
 
     <section id="faq" class="wrap section">
-      <div class="section-head"><h2>Questions fréquentes</h2></div>
+      <div class="section-head"><h2 data-i18n="faq.title">Questions fréquentes</h2></div>
       <div class="faq">
         <details>
-          <summary>Comment je reçois mon achat ?</summary>
-          <p>Après le paiement, la ressource est ajoutée à votre compte Cfx.re. Téléchargez-la depuis Keymaster, puis déposez-la dans le dossier resources de votre serveur.</p>
+          <summary data-i18n="faq.1.q">Comment je reçois mon achat ?</summary>
+          <p data-i18n="faq.1.a">Après le paiement, la ressource est ajoutée à votre compte Cfx.re. Téléchargez-la depuis Keymaster, puis déposez-la dans le dossier resources de votre serveur.</p>
         </details>
         <details>
-          <summary>Quels moyens de paiement sont acceptés ?</summary>
-          <p>Le paiement est géré par Tebex, notre revendeur officiel : carte bancaire, PayPal et d'autres moyens selon votre pays.</p>
+          <summary data-i18n="faq.2.q">Quels moyens de paiement sont acceptés ?</summary>
+          <p data-i18n="faq.2.a">Le paiement est géré par Tebex, notre revendeur officiel : carte bancaire, PayPal et d'autres moyens selon votre pays.</p>
         </details>
         <details>
-          <summary>Mon framework est-il compatible ?</summary>
-          <p>Sauf mention contraire sur la fiche, nos ressources fonctionnent avec ESX, QBCore, Qbox, ox et en standalone.</p>
+          <summary data-i18n="faq.3.q">Mon framework est-il compatible ?</summary>
+          <p data-i18n="faq.3.a">Sauf mention contraire sur la fiche, nos ressources fonctionnent avec ESX, QBCore, Qbox, ox et en standalone.</p>
         </details>
         <details>
-          <summary>J'ai un problème, qui contacter ?</summary>
-          <p>Rejoignez notre Discord et ouvrez un ticket : nous vous répondons au plus vite.</p>
+          <summary data-i18n="faq.4.q">J'ai un problème, qui contacter ?</summary>
+          <p data-i18n="faq.4.a">Rejoignez notre Discord et ouvrez un ticket : nous vous répondons au plus vite.</p>
         </details>
       </div>
     </section>
@@ -111,29 +129,30 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <a href="#" class="logo small" aria-label="sefys studio"><img src="assets/logo-wordmark.png?v=3" alt="sefys studio" width="808" height="408"></a>
-      <p class="muted">Paiements sécurisés par Tebex. sefys studio n'est pas affilié à Rockstar Games ni à Cfx.re.</p>
+      <p class="muted" data-i18n="footer.legal">Paiements sécurisés par Tebex. sefys studio n'est pas affilié à Rockstar Games ni à Cfx.re.</p>
       <nav class="links small">
-        <a href="#" id="terms-link">CGV</a>
-        <a href="#faq">FAQ</a>
+        <a href="#" id="terms-link" data-i18n="footer.terms">CGV</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
       </nav>
     </div>
   </footer>
 
   <aside class="drawer" id="drawer" aria-hidden="true">
     <div class="drawer-head">
-      <h3>Panier</h3>
-      <button class="icon-btn" id="drawer-close" aria-label="Fermer">×</button>
+      <h3 data-i18n="cart.title">Panier</h3>
+      <button class="icon-btn" id="drawer-close" data-i18n-aria="cart.close">×</button>
     </div>
     <div class="drawer-body" id="drawer-body"></div>
     <div class="drawer-foot">
-      <div class="total"><span>Total</span><strong id="cart-total">0,00 €</strong></div>
-      <button class="btn btn-primary full" id="checkout-btn" disabled>Passer au paiement</button>
+      <div class="total"><span data-i18n="cart.total">Total</span><strong id="cart-total">0,00 €</strong></div>
+      <button class="btn btn-primary full" id="checkout-btn" data-i18n="cart.checkout" disabled>Passer au paiement</button>
     </div>
   </aside>
   <div class="scrim" id="scrim"></div>
 
-  <script src="config.js?v=3"></script>
-  <script src="tebex.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="config.js?v=4"></script>
+  <script src="i18n.js?v=4"></script>
+  <script src="tebex.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

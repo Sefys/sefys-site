@@ -1,7 +1,8 @@
 (() => {
   const cfg = window.SEFYS || {};
   const $ = (s) => document.querySelector(s);
-  const fmt = (n) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: cfg.CURRENCY || "EUR" }).format(n);
+  const T = (k) => window.I18N.t(k);
+  const fmt = (n) => new Intl.NumberFormat(window.I18N.locale(), { style: "currency", currency: cfg.CURRENCY || "EUR" }).format(n);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const DEMO = !cfg.TEBEX_TOKEN;
 
@@ -11,13 +12,13 @@
 
   // ---------- Données ----------
   // Mode démo : cartes d'aperçu, clairement marquées, uniquement pour juger le design.
-  const DEMO_CATEGORIES = [
+  const DEMO_CATEGORIES = () => [
     { id: "scripts", name: "Scripts", packages: [
-      { id: 1, name: "Exemple de script", description: "Aperçu du design : les vrais produits viendront de Tebex.", price: 0, demo: true },
-      { id: 2, name: "Exemple de script", description: "Aperçu du design : les vrais produits viendront de Tebex.", price: 0, demo: true },
+      { id: 1, name: T("cat.demoName.script"), description: T("cat.demoDesc"), price: 0, demo: true },
+      { id: 2, name: T("cat.demoName.script"), description: T("cat.demoDesc"), price: 0, demo: true },
     ]},
     { id: "mlo", name: "MLO", packages: [
-      { id: 3, name: "Exemple de MLO", description: "Aperçu du design : les vrais produits viendront de Tebex.", price: 0, demo: true },
+      { id: 3, name: T("cat.demoName.mlo"), description: T("cat.demoDesc"), price: 0, demo: true },
     ]},
   ];
 
@@ -25,13 +26,13 @@
   let active = "all";
 
   async function loadCatalogue() {
-    if (DEMO) return DEMO_CATEGORIES;
+    if (DEMO) return DEMO_CATEGORIES();
     return window.Tebex.listCategories();
   }
 
   // ---------- Rendu ----------
   function renderTabs() {
-    const tabs = [{ id: "all", name: "Tout" }, ...categories.map((c) => ({ id: c.id, name: c.name }))];
+    const tabs = [{ id: "all", name: T("cat.all") }, ...categories.map((c) => ({ id: c.id, name: c.name }))];
     $("#tabs").innerHTML = tabs
       .map((t) => `<button class="tab" role="tab" aria-selected="${t.id == active}" data-id="${esc(t.id)}">${esc(t.name)}</button>`)
       .join("");
@@ -45,7 +46,7 @@
     let html = items.map((p) => `
       <article class="card reveal">
         <div class="card-media ${p.image ? "" : "placeholder"}">
-          <span class="badge">${esc(p.demo ? "Aperçu" : p.category)}</span>
+          <span class="badge">${esc(p.demo ? T("cat.preview") : p.category)}</span>
           ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">` : ""}
         </div>
         <div class="card-body">
@@ -53,13 +54,13 @@
           <p>${esc(p.summary ?? p.description)}</p>
           <div class="card-foot">
             <span class="price">${p.demo ? "—" : fmt(p.price)}</span>
-            <button class="add-btn" data-id="${esc(p.id)}" ${p.demo ? "disabled" : ""}>Ajouter</button>
+            <button class="add-btn" data-id="${esc(p.id)}" ${p.demo ? "disabled" : ""}>${esc(T("cat.add"))}</button>
           </div>
         </div>
       </article>`).join("");
 
-    if (DEMO) html += `<p class="notice">Mode aperçu : le catalogue s'affichera ici dès que la boutique Tebex sera reliée.</p>`;
-    else if (!items.length) html = `<p class="notice">Les premières ressources arrivent bientôt.</p>`;
+    if (DEMO) html += `<p class="notice">${esc(T("cat.demo"))}</p>`;
+    else if (!items.length) html = `<p class="notice">${esc(T("cat.soon"))}</p>`;
     $("#grid").innerHTML = html;
     observeReveal();
   }
@@ -81,16 +82,18 @@
   scrim.addEventListener("click", closeCart);
   document.addEventListener("keydown", (e) => e.key === "Escape" && closeCart());
 
+  let lastBasket = null;
   function renderCart(basket) {
+    lastBasket = basket;
     const lines = basket?.packages ?? [];
     $("#cart-count").textContent = lines.reduce((n, l) => n + (l.quantity || 1), 0);
     $("#drawer-body").innerHTML = lines.length
       ? lines.map((l) => `
           <div class="line-item">
             <span>${esc(l.name)}</span>
-            <span>${fmt(l.price)} <button data-remove="${esc(l.id)}">Retirer</button></span>
+            <span>${fmt(l.price)} <button data-remove="${esc(l.id)}">${esc(T("cart.remove"))}</button></span>
           </div>`).join("")
-      : `<p class="drawer-empty">Votre panier est vide.</p>`;
+      : `<p class="drawer-empty">${esc(T("cart.empty"))}</p>`;
     $("#cart-total").textContent = fmt(basket?.total ?? 0);
     $("#checkout-btn").disabled = !lines.length;
   }
@@ -100,7 +103,7 @@
     if (!b || b.disabled || DEMO) return;
     b.disabled = true;
     try { renderCart(await window.Tebex.add(b.dataset.id)); openCart(); }
-    catch (err) { alert(err.message || "Impossible d'ajouter ce produit."); }
+    catch (err) { alert(err.message || T("err.add")); }
     finally { b.disabled = false; }
   });
 
@@ -108,7 +111,7 @@
     const b = e.target.closest("[data-remove]");
     if (!b) return;
     try { renderCart(await window.Tebex.remove(b.dataset.remove)); }
-    catch (err) { alert(err.message || "Impossible de retirer ce produit."); }
+    catch (err) { alert(err.message || T("err.remove")); }
   });
 
   $("#checkout-btn").addEventListener("click", () => window.Tebex.checkout());
@@ -131,4 +134,12 @@
     renderGrid();
     renderCart(DEMO ? null : await window.Tebex.current().catch(() => null));
   })();
+
+  // Changement de langue : on redessine ce qui est généré par le script
+  document.addEventListener("langchange", () => {
+    if (DEMO) categories = DEMO_CATEGORIES();
+    renderTabs();
+    renderGrid();
+    renderCart(lastBasket);
+  });
 })();
