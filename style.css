@@ -365,7 +365,7 @@ body.gated { overflow: hidden; }
   .pill-btn.logged { width: auto; padding: 0 14px; }
   .pill-btn.logged span { display: inline; }
 }
-@media (max-width: 1280px) {
+@media (max-width: 1400px) {
   .nav-inner { grid-template-columns: 1fr auto; height: 68px; }
   .burger { display: inline-grid; }
   .nav-sep, .socials { display: none; }
