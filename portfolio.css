@@ -45,6 +45,12 @@
 .pf-gallery.pf-wide .pf-shot img { aspect-ratio: 2 / 1; }
 .pf-shot:hover img { filter: brightness(1.12); }
 
+/* Fiches avec chiffres : toujours par deux, une seule par ligne sur téléphone, pour rester lisibles */
+.pf-fiches { row-gap: 32px; }
+.pf-fiches .pf-shot { grid-column: span 3; }
+.pf-fiches .pf-shot span { font-size: 15px; color: #b4b5bb; }
+@media (max-width: 760px) { .pf-fiches .pf-shot, .pf-fiches .pf-shot:nth-child(-n+2) { grid-column: 1 / -1; } }
+
 /* Contact */
 .pf-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
 .pf-contact .btn { margin-top: 32px; }
