@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>sefys studio — MLO, scripts et ressources FiveM</title>
-  <meta name="description" content="MLO, scripts et ressources FiveM soignés, compatibles ESX, QBCore, Qbox et standalone.">
+  <title>sefys studio — Mapping sur mesure et trailers FiveM</title>
+  <meta name="description" content="Mappings FiveM sur mesure et trailers tournés en jeu pour votre serveur, votre MLO ou votre script.">
   <meta name="theme-color" content="#0e0f12">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="sefys studio">
-  <meta property="og:description" content="MLO · Scripts · Ressources FiveM">
+  <meta property="og:description" content="Mapping sur mesure · Trailers · FiveM">
   <meta property="og:url" content="https://www.sefys-shop.com/">
   <meta property="og:image" content="https://www.sefys-shop.com/assets/banner.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <!-- Choix de la langue à la première visite -->
@@ -52,8 +52,8 @@
       <nav class="menu" id="menu">
         <a href="#" data-nav="home" data-i18n="nav.home" aria-current="page">Accueil</a>
         <a href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a>
-        <a href="#catalogue" data-nav="mapping" data-i18n="nav.mapping">Mapping</a>
-        <a href="#catalogue" data-nav="subs" data-i18n="nav.subs">Abonnements</a>
+        <a href="#mapping" data-nav="mapping" data-i18n="nav.mapping">Mapping sur mesure</a>
+        <a href="#trailer" data-nav="trailer" data-i18n="nav.trailer">Trailer</a>
         <a href="#faq" data-nav="help" data-i18n="nav.help">Aide</a>
       </nav>
 
@@ -101,15 +101,56 @@
   <main>
     <section class="hero wrap" id="accueil">
       <h1 class="wordmark"><img src="assets/logo-wordmark.png?v=3" alt="sefys studio" width="808" height="408"></h1>
-      <p class="tagline" data-i18n="hero.tagline">MLO · Scripts · Ressources FiveM</p>
-      <p class="lead" data-i18n="hero.lead">Des créations pensées dans le détail : optimisées, propres, compatibles avec votre framework. Prêtes à installer, suivies après l'achat.</p>
+      <p class="tagline" data-i18n="hero.tagline">Mapping sur mesure · Trailers · FiveM</p>
+      <p class="lead" data-i18n="hero.lead">sefys studio construit le lieu qu'il manque à votre serveur, et tourne en jeu la vidéo qui donne envie d'y entrer.</p>
       <div class="hero-actions">
-        <a href="#catalogue" class="btn btn-primary" data-i18n="hero.cta">Voir le catalogue</a>
-        <a href="#faq" class="btn btn-ghost" data-i18n="hero.how">Comment ça marche</a>
+        <a href="#mapping" class="btn btn-primary" data-i18n="hero.cta">Mapping sur mesure</a>
+        <a href="#trailer" class="btn btn-ghost" data-i18n="hero.cta2">Trailers</a>
       </div>
       <ul class="frameworks">
         <li>ESX</li><li>QBCore</li><li>Qbox</li><li>ox</li><li>Standalone</li>
       </ul>
+    </section>
+
+    <section id="mapping" class="wrap section">
+      <div class="service">
+        <a href="portfolio.html" class="service-media" data-i18n-aria="map.link">
+          <img src="assets/portfolio/hacienda-ile-1600.webp" srcset="assets/portfolio/hacienda-ile-800.webp 800w, assets/portfolio/hacienda-ile-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 46vw" width="1600" height="900" alt="" loading="lazy">
+        </a>
+        <div class="service-text">
+          <h2 data-i18n="map.title">Mapping sur mesure</h2>
+          <p class="lead" data-i18n="map.lead">Une île, un intérieur, un repaire : vous décrivez le lieu, nous le construisons pour votre serveur.</p>
+          <ul class="service-list">
+            <li data-i18n="map.1">Vous validez le plan avant la modélisation</li>
+            <li data-i18n="map.2">Vous suivez l'avancée avec des photos prises en jeu</li>
+            <li data-i18n="map.3">Le lieu est testé en jeu, puis livré avec sa notice d'installation</li>
+          </ul>
+          <div class="hero-actions">
+            <a href="portfolio.html#contact" class="btn btn-primary" data-i18n="map.cta">Demander un mapping</a>
+            <a href="portfolio.html" class="btn btn-ghost" data-i18n="map.link">Voir le portfolio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trailer" class="wrap section">
+      <div class="service flip">
+        <div class="service-media">
+          <video muted loop playsinline preload="none" poster="assets/portfolio/hacienda-nuit-1600.webp" data-loop data-i18n-aria="tr.loop"><source src="assets/portfolio/hacienda-boucle.mp4" type="video/mp4"></video>
+        </div>
+        <div class="service-text">
+          <h2 data-i18n="tr.title">Trailer</h2>
+          <p class="lead" data-i18n="tr.lead">Une vidéo tournée en jeu pour présenter votre mapping, votre script ou votre serveur.</p>
+          <ul class="service-list">
+            <li data-i18n="tr.1">De vraies scènes, avec personnages et véhicules</li>
+            <li data-i18n="tr.2">Un montage calé sur la musique, avec bruitages et titres</li>
+            <li data-i18n="tr.3">Une version YouTube et une version verticale pour TikTok</li>
+          </ul>
+          <div class="hero-actions">
+            <a href="#" class="btn btn-primary" data-discord target="_blank" rel="noopener" data-i18n="tr.cta">Demander un trailer</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="catalogue" class="wrap section">
@@ -126,17 +167,17 @@
         <article>
           <span class="num">01</span>
           <h3 data-i18n="q.1.t">Performance mesurée</h3>
-          <p data-i18n="q.1.p">Chaque ressource est testée en jeu et sa consommation est mesurée avant la mise en vente.</p>
+          <p data-i18n="q.1.p">Chaque lieu est testé en jeu et sa fluidité est mesurée avant la livraison.</p>
         </article>
         <article>
           <span class="num">02</span>
           <h3 data-i18n="q.2.t">Tous les frameworks</h3>
-          <p data-i18n="q.2.p">Un pont unique pour ESX, QBCore, Qbox, ox ou sans framework. Rien à réécrire.</p>
+          <p data-i18n="q.2.p">ESX, QBCore, Qbox, ox ou sans framework : le mapping s'adapte à votre serveur.</p>
         </article>
         <article>
           <span class="num">03</span>
-          <h3 data-i18n="q.3.t">Livraison immédiate</h3>
-          <p data-i18n="q.3.p">Vos fichiers arrivent dans votre compte Cfx.re (Keymaster) dès le paiement validé.</p>
+          <h3 data-i18n="q.3.t">Un suivi du début à la fin</h3>
+          <p data-i18n="q.3.p">Vous validez le plan, vous voyez l'avancée et vous demandez vos corrections en route.</p>
         </article>
         <article>
           <span class="num">04</span>
@@ -150,16 +191,20 @@
       <div class="section-head"><h2 data-i18n="faq.title">Questions fréquentes</h2></div>
       <div class="faq">
         <details>
-          <summary data-i18n="faq.1.q">Comment je reçois mon achat ?</summary>
-          <p data-i18n="faq.1.a">Après le paiement, la ressource est ajoutée à votre compte Cfx.re. Téléchargez-la depuis Keymaster, puis déposez-la dans le dossier resources de votre serveur.</p>
+          <summary data-i18n="faq.0.q">Comment commander un mapping ou un trailer ?</summary>
+          <p data-i18n="faq.0.a">Tout se passe sur le Discord : décrivez votre projet, avec quelques images de référence, votre budget et votre date. On en discute avant de commencer.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.1.q">Comment je reçois ma commande ?</summary>
+          <p data-i18n="faq.1.a">Un produit du catalogue arrive dans votre compte Cfx.re : téléchargez-le depuis Keymaster, puis déposez-le dans le dossier resources de votre serveur. Pour un mapping sur mesure ou un trailer, la livraison se fait avec vous sur le Discord.</p>
         </details>
         <details>
           <summary data-i18n="faq.2.q">Quels moyens de paiement sont acceptés ?</summary>
-          <p data-i18n="faq.2.a">Le paiement est géré par Tebex, notre revendeur officiel : carte bancaire, PayPal et d'autres moyens selon votre pays.</p>
+          <p data-i18n="faq.2.a">Pour le catalogue, le paiement est géré par Tebex, notre revendeur officiel : carte bancaire, PayPal et d'autres moyens selon votre pays. Pour une commande sur mesure, on en parle avec vous sur le Discord.</p>
         </details>
         <details>
           <summary data-i18n="faq.3.q">Mon framework est-il compatible ?</summary>
-          <p data-i18n="faq.3.a">Sauf mention contraire sur la fiche, nos ressources fonctionnent avec ESX, QBCore, Qbox, ox et en standalone.</p>
+          <p data-i18n="faq.3.a">Un mapping seul n'a besoin d'aucun framework. Les scripts livrés avec fonctionnent avec ESX, QBCore, Qbox, ox ou en standalone, sauf mention contraire.</p>
         </details>
         <details>
           <summary data-i18n="faq.4.q">J'ai un problème, qui contacter ?</summary>
@@ -194,8 +239,8 @@
   <div class="scrim" id="scrim"></div>
 
   <script src="config.js?v=7"></script>
-  <script src="i18n.js?v=7"></script>
+  <script src="i18n.js?v=8"></script>
   <script src="tebex.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

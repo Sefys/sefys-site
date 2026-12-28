@@ -13,6 +13,7 @@
     if (url) a.href = url; else a.hidden = true;
   });
   if (!cfg.DISCORD_URL && !cfg.YOUTUBE_URL) document.querySelector(".nav-sep").hidden = true;
+  document.querySelectorAll("[data-discord]").forEach((a) => { if (cfg.DISCORD_URL) a.href = cfg.DISCORD_URL; else a.hidden = true; });
   if (cfg.TERMS_URL) $("#terms-link").href = cfg.TERMS_URL;
 
   // ---------- Données ----------
@@ -29,7 +30,6 @@
 
   let categories = [];
   let active = "all";     // onglet de catégorie
-  let mode = "all";       // all | mapping | subs (menu du haut)
   let query = "";         // recherche
 
   async function loadCatalogue() {
@@ -40,8 +40,6 @@
   // ---------- Rendu ----------
   function renderTabs() {
     const tabs = [{ id: "all", name: T("cat.all") }, ...categories.map((c) => ({ id: c.id, name: c.name }))];
-    const label = mode === "mapping" ? T("filter.mapping") : mode === "subs" ? T("filter.subs") : T("cat.title");
-    $("#catalogue h2").textContent = label;
     $("#tabs").innerHTML = tabs
       .map((t) => `<button class="tab" role="tab" aria-selected="${t.id == active}" data-id="${esc(t.id)}">${esc(t.name)}</button>`)
       .join("");
@@ -51,9 +49,7 @@
     const q = query.trim().toLowerCase();
     const items = categories
       .filter((c) => active === "all" || c.id == active)
-      .filter((c) => mode !== "mapping" || /mlo|map/i.test(c.name))
       .flatMap((c) => c.packages.map((p) => ({ ...p, category: c.name })))
-      .filter((p) => mode !== "subs" || p.type === "subscription")
       .filter((p) => !q || `${p.name} ${p.summary ?? p.description ?? ""} ${p.category}`.toLowerCase().includes(q));
 
     let html = items.map((p) => `
@@ -72,7 +68,7 @@
         </div>
       </article>`).join("");
 
-    const empty = q ? "search.none" : mode === "mapping" ? "filter.mapping.none" : mode === "subs" ? "filter.subs.none" : "cat.soon";
+    const empty = q ? "search.none" : "cat.soon";
     if (!items.length) html = `<p class="notice">${esc(T(empty))}</p>`;
     if (DEMO) html += `<p class="notice">${esc(T("cat.demo"))}</p>`;
     $("#grid").innerHTML = html;
@@ -143,11 +139,8 @@
   document.querySelectorAll("[data-nav]").forEach((a) => a.addEventListener("click", (e) => {
     const key = a.dataset.nav;
     closeMenus();
-    if (key === "home") { e.preventDefault(); mode = "all"; window.scrollTo({ top: 0, behavior: "smooth" }); }
-    if (key === "mapping" || key === "subs") { mode = key; active = "all"; }
-    if (key === "help") mode = "all";
+    if (key === "home") { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }
     setCurrent(key);
-    renderTabs(); renderGrid();
   }));
 
   // Surlignage selon la zone visible
@@ -155,10 +148,10 @@
     if (!en.isIntersecting) return;
     const id = en.target.id;
     if (id === "faq") setCurrent("help");
-    else if (id === "catalogue") setCurrent(mode === "all" ? "home" : mode);
-    else setCurrent("home");
+    else if (id === "mapping" || id === "trailer") setCurrent(id);
+    else setCurrent(id === "accueil" ? "home" : null);
   }), { rootMargin: "-45% 0px -50% 0px" }) : null;
-  ["accueil", "catalogue", "qualite", "faq"].forEach((id) => { const el = document.getElementById(id); el && spy?.observe(el); });
+  ["accueil", "mapping", "trailer", "catalogue", "qualite", "faq"].forEach((id) => { const el = document.getElementById(id); el && spy?.observe(el); });
 
   // Recherche
   const panel = $("#search-panel"), input = $("#search-input");
@@ -219,6 +212,12 @@
   }
   document.querySelectorAll(".features article, .faq details, .hero > *").forEach((el) => el.classList.add("reveal"));
   observeReveal();
+
+  // Vidéos en boucle : seulement à l'écran, jamais si le visiteur a réduit les animations
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const vio = new IntersectionObserver((es) => es.forEach((en) => (en.isIntersecting ? en.target.play().catch(() => {}) : en.target.pause())), { threshold: 0.25 });
+    document.querySelectorAll("[data-loop]").forEach((v) => vio.observe(v));
+  } else document.querySelectorAll("[data-loop]").forEach((v) => (v.controls = true));
 
   // ---------- Démarrage ----------
   (async () => {
