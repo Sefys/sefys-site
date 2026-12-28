@@ -78,6 +78,7 @@
       "tr.3": "Une version YouTube et une version verticale pour TikTok",
       "tr.cta": "Demander un trailer",
       "tr.loop": "Trailer d'Hacienda Island",
+      "tr.loop.ryu": "Trailer de Ryu Tower",
       "faq.0.q": "Comment commander un mapping, un script ou un trailer ?",
       "faq.0.a": "Tout se passe sur le Discord : décrivez votre projet, avec quelques images de référence, votre budget et votre date. On en discute avant de commencer.",
       // Accueil illustré
@@ -134,7 +135,7 @@
       "pf.prev": "Image précédente",
       "pf.next": "Image suivante",
       "pf.h.loop": "Trailer d'Hacienda Island",
-      "pf.b.loop": "Le dragon de lumière traverse l'atrium",
+      "pf.b.loop": "Trailer de Ryu Tower",
       // Fiches d'Hacienda Island
       "pf.hacienda.fiche-ile": "L'île : 31 pièces dans la villa, 10 dans le bunker, 451 places assises, 17 caméras",
       "pf.hacienda.fiche-villa": "La villa : 31 pièces sur deux niveaux, 5 chambres avec salle de bain, 54 portes",
@@ -243,6 +244,7 @@
       "tr.3": "A YouTube version and a vertical version for TikTok",
       "tr.cta": "Request a trailer",
       "tr.loop": "Hacienda Island trailer",
+      "tr.loop.ryu": "Ryu Tower trailer",
       "faq.0.q": "How do I order a map, a script or a trailer?",
       "faq.0.a": "Everything happens on Discord: describe your project, with a few reference images, your budget and your deadline. We talk it through before starting.",
       // Accueil illustré
@@ -299,7 +301,7 @@
       "pf.prev": "Previous image",
       "pf.next": "Next image",
       "pf.h.loop": "Hacienda Island trailer",
-      "pf.b.loop": "The dragon of light flying through the atrium",
+      "pf.b.loop": "Ryu Tower trailer",
       // Fiches d'Hacienda Island
       "pf.hacienda.fiche-ile": "The island: 31 rooms in the villa, 10 in the bunker, 451 seats, 17 cameras",
       "pf.hacienda.fiche-villa": "The villa: 31 rooms on two floors, 5 bedrooms with bathrooms, 54 doors",

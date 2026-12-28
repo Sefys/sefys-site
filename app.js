@@ -229,8 +229,14 @@
 
   // Vidéos en boucle : seulement à l'écran, jamais si le visiteur a réduit les animations
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-    const vio = new IntersectionObserver((es) => es.forEach((en) => (en.isIntersecting ? en.target.play().catch(() => {}) : en.target.pause())), { threshold: 0.25 });
-    document.querySelectorAll("[data-loop]").forEach((v) => vio.observe(v));
+    // Un seul film à la fois, même quand plusieurs sont à l'écran
+    const films = [...document.querySelectorAll("[data-loop]")], seen = new Set();
+    films.forEach((v) => v.addEventListener("play", () => films.forEach((o) => o !== v && o.pause())));
+    const vio = new IntersectionObserver((es) => {
+      es.forEach((en) => { if (en.isIntersecting) seen.add(en.target); else { seen.delete(en.target); en.target.pause(); } });
+      if (films.every((v) => v.paused)) films.find((v) => seen.has(v))?.play().catch(() => {});
+    }, { threshold: 0.25 });
+    films.forEach((v) => vio.observe(v));
   } else document.querySelectorAll("[data-loop]").forEach((v) => (v.controls = true));
 
   // ---------- Démarrage ----------

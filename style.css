@@ -394,6 +394,14 @@ body.gated { overflow: hidden; }
   .service.flip .service-media { order: 0; }
 }
 
+/* Trailers : texte en haut, un film par projet dessous */
+.films-text { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(32px, 5vw, 88px); align-items: end; }
+.films-text .service-list { margin-top: 0; }
+.films-text .hero-actions { margin-top: 28px; }
+.films { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 20px; margin-top: 48px; }
+.films figcaption { margin-top: 14px; font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+@media (max-width: 900px) { .films-text, .films { grid-template-columns: 1fr; } .films { margin-top: 36px; } }
+
 /* ---------- Accueil illustré ---------- */
 .hero-full { position: relative; margin-top: -77px; overflow: clip; isolation: isolate; background: var(--bg); }
 .hero-full .hero { padding: 180px 0 128px; min-height: min(100svh, 960px); display: flex; flex-direction: column; justify-content: center; }
