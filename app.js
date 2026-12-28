@@ -53,7 +53,7 @@
       .filter((p) => !q || `${p.name} ${p.summary ?? p.description ?? ""} ${p.category}`.toLowerCase().includes(q));
 
     let html = items.map((p) => `
-      <article class="card reveal">
+      <article class="card">
         <div class="card-media ${p.image ? "" : "placeholder"}">
           <span class="badge">${esc(p.demo ? T("cat.preview") : p.category)}</span>
           ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">` : ""}
@@ -72,7 +72,7 @@
     if (!items.length) html = `<p class="notice">${esc(T(empty))}</p>`;
     if (DEMO) html += `<p class="notice">${esc(T("cat.demo"))}</p>`;
     $("#grid").innerHTML = html;
-    observeReveal();
+    window.Motion?.scan();
   }
 
   $("#tabs").addEventListener("click", (e) => {
@@ -151,7 +151,7 @@
     else if (id === "mapping" || id === "trailer") setCurrent(id);
     else setCurrent(id === "accueil" ? "home" : null);
   }), { rootMargin: "-45% 0px -50% 0px" }) : null;
-  ["accueil", "mapping", "trailer", "catalogue", "qualite", "faq"].forEach((id) => { const el = document.getElementById(id); el && spy?.observe(el); });
+  ["accueil", "realisations", "mapping", "trailer", "etapes", "catalogue", "qualite", "faq"].forEach((id) => { const el = document.getElementById(id); el && spy?.observe(el); });
 
   // Recherche
   const panel = $("#search-panel"), input = $("#search-input");
@@ -203,15 +203,29 @@
   });
   document.addEventListener("click", (e) => { if (!e.target.closest(".dropdown, .menu")) closeMenus(); });
 
-  // ---------- Apparition au défilement ----------
-  const io = "IntersectionObserver" in window
-    ? new IntersectionObserver((es) => es.forEach((en) => en.isIntersecting && (en.target.classList.add("in"), io.unobserve(en.target))), { threshold: 0.12 })
-    : null;
-  function observeReveal() {
-    document.querySelectorAll(".reveal:not(.in)").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
+  // ---------- Réalisations (projets.js) ----------
+  const txt = (k) => esc(/^(pf|work)\./.test(k) ? T(k) : k);
+  function renderProjects() {
+    const img = (id, view, sizes, alt) => `<img src="assets/portfolio/${id}-${view}-800.webp" srcset="assets/portfolio/${id}-${view}-800.webp 800w, assets/portfolio/${id}-${view}-1600.webp 1600w" sizes="${sizes}" alt="${alt}" width="1600" height="900" loading="lazy" decoding="async">`;
+    $("#projects").innerHTML = (window.PROJETS || []).map((p) => {
+      const url = `portfolio.html#${p.id}`;
+      return `
+      <article class="project">
+        <a href="${url}" class="project-cover" aria-label="${txt(p.nom)}">${img(p.id, p.couverture, "(max-width: 900px) 90vw, 48vw", "")}</a>
+        <div class="project-text">
+          <p class="project-type">${txt(p.type)}</p>
+          <h3>${txt(p.nom)}</h3>
+          <p class="project-line">${txt(p.texte)}</p>
+          ${p.mention ? `<p class="project-line">${txt(p.mention)}</p>` : ""}
+          <dl>${p.infos.map(([k, v]) => `<div><dt>${txt(k)}</dt><dd>${txt(v)}</dd></div>`).join("")}</dl>
+          <a href="${url}" class="btn btn-ghost">${esc(T("work.see"))}</a>
+        </div>
+        <ul class="project-views">${p.vues.map((v) => { const c = txt(`pf.${p.id}.${v}`); return `<li><div class="view-img">${img(p.id, v, "(max-width: 900px) 45vw, 20vw", "")}</div><span>${c}</span></li>`; }).join("")}</ul>
+      </article>`;
+    }).join("");
+    window.Motion?.scan();
   }
-  document.querySelectorAll(".features article, .faq details, .hero > *").forEach((el) => el.classList.add("reveal"));
-  observeReveal();
+  renderProjects();
 
   // Vidéos en boucle : seulement à l'écran, jamais si le visiteur a réduit les animations
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
@@ -234,6 +248,7 @@
   // Changement de langue : on redessine ce qui est généré par le script
   document.addEventListener("langchange", () => {
     if (DEMO) categories = DEMO_CATEGORIES();
+    renderProjects();
     renderTabs();
     renderGrid();
     renderCart(lastBasket);

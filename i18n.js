@@ -80,6 +80,12 @@
       "tr.loop": "Trailer d'Hacienda Island",
       "faq.0.q": "Comment commander un mapping, un script ou un trailer ?",
       "faq.0.a": "Tout se passe sur le Discord : décrivez votre projet, avec quelques images de référence, votre budget et votre date. On en discute avant de commencer.",
+      // Accueil illustré
+      "work.title": "Nos réalisations",
+      "work.see": "Voir le projet",
+      "work.h": "Une villa, un golf, une piste, une plage, et un casino caché sous terre.",
+      "work.b": "Un jardin, un dojo, une chambre forte et un sanctuaire numérique.",
+      "steps.title": "Comment ça se passe",
       // Portfolio
       "nav.portfolio": "Portfolio",
       "pf.meta.title": "Portfolio — sefys studio, mappings FiveM",
@@ -224,6 +230,12 @@
       "tr.loop": "Hacienda Island trailer",
       "faq.0.q": "How do I order a map, a script or a trailer?",
       "faq.0.a": "Everything happens on Discord: describe your project, with a few reference images, your budget and your deadline. We talk it through before starting.",
+      // Accueil illustré
+      "work.title": "Our work",
+      "work.see": "See the project",
+      "work.h": "A villa, a golf course, a runway, a beach, and a casino hidden underground.",
+      "work.b": "A garden, a dojo, a vault and a digital sanctuary.",
+      "steps.title": "How it works",
       // Portfolio
       "nav.portfolio": "Portfolio",
       "pf.meta.title": "Portfolio — sefys studio, FiveM maps",
