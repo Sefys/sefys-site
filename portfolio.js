@@ -16,7 +16,7 @@
     list.forEach((s, i) => {
       const b = document.createElement("button");
       b.className = "pf-shot";
-      b.innerHTML = `<img loading="lazy" width="1600" height="${set === "bureau" ? 797 : 900}" src="${s.src}-800.webp" srcset="${s.src}-800.webp 800w, ${s.src}-1600.webp 1600w" sizes="${g.matches(".pf-fiches") ? "(max-width: 760px) 92vw, 42vw" : `(max-width: 760px) 45vw, ${i < 2 ? 42 : 28}vw`}" alt=""><span></span>`;
+      b.innerHTML = `<img loading="lazy" width="1600" height="900" src="${s.src}-800.webp" srcset="${s.src}-800.webp 800w, ${s.src}-1600.webp 1600w" sizes="${g.matches(".pf-fiches") ? "(max-width: 760px) 92vw, 42vw" : `(max-width: 760px) 45vw, ${i < 2 ? 42 : 28}vw`}" alt=""><span></span>`;
       b.addEventListener("click", () => open(list, i));
       g.append(b);
       shots.push({ ...s, label: b.querySelector("span") });
