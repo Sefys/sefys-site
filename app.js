@@ -237,6 +237,8 @@
   (async () => {
     try { categories = (await loadCatalogue()).filter((c) => c.packages.length); }
     catch { categories = []; }
+    // Catalogue et recherche restent cachés tant que la boutique Tebex n'a aucun produit
+    $("#catalogue").hidden = $("#search-btn").hidden = !categories.length;
     renderTabs();
     renderGrid();
     const basket = DEMO ? null : await window.Tebex.current().catch(() => null);
