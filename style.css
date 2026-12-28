@@ -334,6 +334,7 @@ body.gated { overflow: hidden; }
 .dropdown .code { font-family: var(--display); font-weight: 700; font-size: 12px; color: var(--red); width: 22px; }
 .dropdown button[aria-pressed="true"] { background: var(--surface-2); }
 
+.nav-cta { height: 42px; padding: 0 20px; white-space: nowrap; }
 .burger { display: none; }
 
 /* Recherche */
@@ -375,6 +376,7 @@ body.gated { overflow: hidden; }
   .round-btn, .pill-btn { width: 38px; height: 38px; }
   .basket-btn { height: 40px; padding: 0 14px; }
   .logo img { height: 34px; }
+  .nav-cta { height: 38px; padding: 0 14px; font-size: 14px; }
 }
 
 /* Services : mapping sur mesure et trailer, en miroir */
@@ -467,3 +469,4 @@ body.gated { overflow: hidden; }
   .hero-full .hero { padding: 140px 0 88px; }
   .hero-full::before { background: linear-gradient(to top, var(--bg) 0, rgba(14, 15, 18, .62) 45%, rgba(14, 15, 18, .6) 100%); }
 }
+@media (max-width: 360px) { .nav-cta { display: none; } }

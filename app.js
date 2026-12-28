@@ -237,8 +237,10 @@
   (async () => {
     try { categories = (await loadCatalogue()).filter((c) => c.packages.length); }
     catch { categories = []; }
-    // Catalogue et recherche restent cachés tant que la boutique Tebex n'a aucun produit
-    $("#catalogue").hidden = $("#search-btn").hidden = !categories.length;
+    // Boutique (catalogue, recherche, connexion, panier) : cachée tant que Tebex n'a aucun produit
+    const shop = categories.length > 0;
+    ["#catalogue", "#search-btn", "#login-menu", "#cart-btn"].forEach((s) => ($(s).hidden = !shop));
+    $("#nav-cta").hidden = shop;
     renderTabs();
     renderGrid();
     const basket = DEMO ? null : await window.Tebex.current().catch(() => null);

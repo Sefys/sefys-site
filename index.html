@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <link rel="stylesheet" href="motion.css?v=1">
 </head>
 <body>
@@ -69,7 +69,7 @@
             <button data-lang-btn="en"><span class="code">EN</span> English</button>
           </div>
         </div>
-        <div class="login-menu">
+        <div class="login-menu" id="login-menu" hidden>
           <button class="pill-btn" id="login-btn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span id="login-label" data-i18n="nav.login">Connexion</span>
@@ -78,7 +78,8 @@
             <button id="logout-btn" data-i18n="nav.logout">Se déconnecter</button>
           </div>
         </div>
-        <button class="basket-btn" id="cart-btn" data-i18n-aria="nav.cart">
+        <a href="portfolio.html#contact" class="btn btn-primary nav-cta" id="nav-cta" data-i18n="pf.cta">Faire une demande</a>
+        <button class="basket-btn" id="cart-btn" hidden data-i18n-aria="nav.cart">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 8V7a5 5 0 0 1 10 0v1h2.2a1 1 0 0 1 1 .9l1 11a2 2 0 0 1-2 2.1H4.8a2 2 0 0 1-2-2.1l1-11a1 1 0 0 1 1-.9H7zm2 0h6V7a3 3 0 0 0-6 0v1z"/></svg>
           <span data-i18n="nav.cart">Panier</span> <span class="cart-count" id="cart-count">0</span>
         </button>
@@ -274,7 +275,7 @@
   <script src="i18n.js?v=15"></script>
   <script src="tebex.js?v=6"></script>
   <script src="projets.js?v=1"></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
   <script src="motion.js?v=1"></script>
 </body>
 </html>
