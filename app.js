@@ -203,6 +203,12 @@
   });
   document.addEventListener("click", (e) => { if (!e.target.closest(".dropdown, .menu")) closeMenus(); });
 
+  // Disponibilité : réglée dans config.js
+  if (cfg.COMMANDES_OUVERTES === false) {
+    const o = $("#orders");
+    o.dataset.i18n = "orders.full"; o.textContent = T("orders.full"); o.classList.add("full");
+  }
+
   // Petit logo du haut : caché tant que le grand est à l'écran
   const big = document.querySelector(".wordmark");
   if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => document.body.classList.toggle("at-hero", e.isIntersecting), { rootMargin: "-77px 0px 0px 0px" }).observe(big);
