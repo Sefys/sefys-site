@@ -470,14 +470,11 @@ body.gated { overflow: hidden; }
   .pf-covers { grid-template-columns: 1fr; margin-top: 40px; }
 }
 
-/* Barre du haut : bouton Discord, et barre fondue dans l'image tant qu'on est en haut de l'accueil */
+/* Barre du haut : bouton Discord */
 .social-pill {
   align-items: center; gap: 9px; height: 42px; padding: 0 18px; border-radius: 999px; color: var(--text);
   border: 1px solid var(--line-strong); background: rgba(14, 15, 18, .6); font-family: var(--display); font-size: 15px; font-weight: 600;
 }
 .social-pill:hover { background: var(--red); border-color: var(--red); }
-.nav { transition: background-color .4s, border-color .4s; }
-.at-hero:not(.menu-open) .nav { background: transparent; border-color: transparent; backdrop-filter: none; }
-.at-hero .menu a:not([aria-current]):not(:hover) { color: #d3d2d0; }
 @media (max-width: 1400px) { .at-hero .socials { display: flex; } }
 @media (max-width: 480px) { .social-pill { width: 38px; height: 38px; padding: 0; justify-content: center; } .social-pill span { display: none; } }
