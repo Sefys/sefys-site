@@ -17,10 +17,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
-  <link rel="stylesheet" href="motion.css?v=1">
+  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="motion.css?v=2">
 </head>
-<body>
+<body class="at-hero">
   <!-- Choix de la langue à la première visite -->
   <div class="lang-gate" id="lang-gate" role="dialog" aria-modal="true" aria-label="Langue / Language">
     <div class="lang-gate-inner">
@@ -50,7 +50,7 @@
 
       <nav class="menu" id="menu">
         <a href="#" data-nav="home" data-i18n="nav.home" aria-current="page">Accueil</a>
-        <a href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a>
+        <a href="portfolio.html" data-nav="portfolio" data-i18n="nav.portfolio">Portfolio</a>
         <a href="#mapping" data-nav="mapping" data-i18n="nav.mapping">Mapping et script sur mesure</a>
         <a href="#trailer" data-nav="trailer" data-i18n="nav.trailer">Trailer</a>
         <a href="#faq" data-nav="help" data-i18n="nav.help">Aide</a>
@@ -106,51 +106,75 @@
       <p class="tagline" data-i18n="hero.tagline">Mapping et script sur mesure · Trailers · FiveM</p>
       <p class="lead" data-i18n="hero.lead">sefys studio construit le lieu qu'il manque à votre serveur, écrit les scripts qui le font vivre, et tourne en jeu la vidéo qui donne envie d'y entrer.</p>
       <div class="hero-actions">
-        <a href="#mapping" class="btn btn-primary" data-i18n="hero.cta">Mapping et script sur mesure</a>
-        <a href="#trailer" class="btn btn-ghost" data-i18n="hero.cta2">Trailers</a>
+        <a href="#realisations" class="btn btn-primary" data-i18n="hero.cta">Voir nos réalisations</a>
       </div>
-      <ul class="frameworks">
-        <li>ESX</li><li>QBCore</li><li>Qbox</li><li>ox</li><li>Standalone</li>
-      </ul>
       </div>
     </section>
 
-    <section id="realisations" class="wrap section glow">
-      <div class="section-head">
-        <h2 data-i18n="work.title">Nos réalisations</h2>
-        <a href="portfolio.html" class="btn btn-ghost" data-i18n="map.link">Voir le portfolio</a>
-      </div>
-      <div class="projects" id="projects"></div>
-    </section>
-
-    <section id="mapping" class="wrap section">
-      <div class="service">
-        <a href="portfolio.html" class="service-media" data-i18n-aria="map.link">
-          <img src="assets/portfolio/hacienda-ile-1600.webp" srcset="assets/portfolio/hacienda-ile-800.webp 800w, assets/portfolio/hacienda-ile-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 46vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
+    <!-- Même passage sur l'accueil et sur la page portfolio : changer les deux ensemble -->
+    <section id="realisations" class="wrap pf-hero">
+      <h2 class="pf-title" data-i18n="pf.title">Mappings FiveM, du plan jusqu'en jeu</h2>
+      <p class="lead" data-i18n="pf.lead">sefys studio modélise des lieux complets et les scripts qui les font vivre. Voici ce qui a déjà été construit, et comment demander le vôtre.</p>
+      <div class="pf-covers">
+        <a href="portfolio.html#hacienda" class="pf-cover">
+          <img src="assets/portfolio/hacienda-miniature-1600.webp" srcset="assets/portfolio/hacienda-miniature-800.webp 800w, assets/portfolio/hacienda-miniature-1600.webp 1600w" sizes="(max-width: 760px) 90vw, 42vw" width="1600" height="900" alt="Hacienda Island">
         </a>
-        <div class="service-text">
+        <a href="portfolio.html#bureau" class="pf-cover">
+          <img src="assets/portfolio/bureau-miniature-1600.webp" srcset="assets/portfolio/bureau-miniature-800.webp 800w, assets/portfolio/bureau-miniature-1600.webp 1600w" sizes="(max-width: 760px) 90vw, 42vw" width="1600" height="900" alt="Ryu Tower">
+        </a>
+      </div>
+    </section>
+
+    <section id="mapping" class="wrap section glow glow-left">
+      <div class="method">
+        <div class="service-text method-intro">
           <h2 data-i18n="map.title">Mapping et script sur mesure</h2>
           <p class="lead" data-i18n="map.lead">Une île, un intérieur, un repaire, et les scripts qui vont avec : vous décrivez votre idée, nous la construisons pour votre serveur.</p>
-          <ul class="service-list">
-            <li data-i18n="map.1">Vous validez le plan et les fonctions avant de commencer</li>
-            <li data-i18n="map.2">Vous suivez l'avancée avec des photos prises en jeu</li>
-            <li data-i18n="map.3">Tout est testé en jeu, puis livré avec sa notice d'installation</li>
-          </ul>
           <div class="hero-actions">
             <a href="portfolio.html#contact" class="btn btn-primary" data-i18n="map.cta">Faire une demande</a>
-            <a href="portfolio.html" class="btn btn-ghost" data-i18n="map.link">Voir le portfolio</a>
           </div>
         </div>
+        <ol class="steps">
+          <li>
+            <h3 data-i18n="pf.s1.t">Votre idée</h3>
+            <p data-i18n="pf.s1.p">Une phrase, un croquis, des photos de référence : on part de ce que vous avez, et de l'usage que vos joueurs en feront.</p>
+          </li>
+          <li>
+            <h3 data-i18n="pf.s2.t">Le plan</h3>
+            <p data-i18n="pf.s2.p">Vous validez la disposition, les dimensions et l'ambiance avant que la modélisation commence.</p>
+          </li>
+          <li>
+            <h3 data-i18n="pf.s3.t">La construction</h3>
+            <p data-i18n="pf.s3.p">Vous suivez l'avancée avec des photos prises en jeu, et vous corrigez en cours de route.</p>
+          </li>
+          <li>
+            <h3 data-i18n="pf.s4.t">La livraison</h3>
+            <p data-i18n="pf.s4.p">Le lieu est testé en jeu, sa fluidité est mesurée, puis vous le recevez avec ses scripts et sa notice d'installation.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section id="trailer" class="wrap section">
+    <!-- Un seul grand écran, un bouton par film : copier une figure et un bouton pour en ajouter un -->
+    <section id="trailer" class="wrap section cinema">
+      <div class="films">
+        <figure id="film-ryu" role="tabpanel" aria-labelledby="tab-ryu">
+          <div class="service-media"><video muted loop controls playsinline preload="none" poster="assets/portfolio/ryu-tower-affiche-1600.webp" data-loop data-i18n-aria="tr.loop.ryu"><source src="assets/portfolio/ryu-tower-trailer.mp4" type="video/mp4"></video></div>
+        </figure>
+        <figure id="film-hacienda" role="tabpanel" aria-labelledby="tab-hacienda" hidden>
+          <div class="service-media"><video muted loop controls playsinline preload="none" poster="assets/portfolio/hacienda-affiche-1600.webp" data-loop data-i18n-aria="tr.loop"><source src="assets/portfolio/hacienda-trailer.mp4?v=2" type="video/mp4"></video></div>
+        </figure>
+      </div>
+      <div class="film-tabs" role="tablist" data-i18n-aria="tr.title">
+        <button role="tab" id="tab-ryu" aria-controls="film-ryu" aria-selected="true">Ryu Tower</button>
+        <button role="tab" id="tab-hacienda" aria-controls="film-hacienda" aria-selected="false" tabindex="-1">Hacienda Island</button>
+      </div>
       <div class="films-text">
         <div class="service-text">
           <h2 data-i18n="tr.title">Trailer</h2>
           <p class="lead" data-i18n="tr.lead">Une vidéo tournée en jeu pour présenter votre mapping, votre script ou votre serveur.</p>
           <div class="hero-actions">
-            <a href="#" class="btn btn-primary" data-discord target="_blank" rel="noopener" data-i18n="tr.cta">Demander un trailer</a>
+            <a href="#" class="btn btn-ghost" data-discord target="_blank" rel="noopener" data-i18n="tr.cta">Demander un trailer</a>
           </div>
         </div>
         <ul class="service-list">
@@ -159,39 +183,6 @@
           <li data-i18n="tr.3">Une version YouTube et une version verticale pour TikTok</li>
         </ul>
       </div>
-      <!-- Un film par projet : copier un bloc figure pour en ajouter un -->
-      <div class="films">
-        <figure>
-          <div class="service-media"><video muted loop controls playsinline preload="none" poster="assets/portfolio/ryu-tower-affiche-1600.webp" data-loop data-i18n-aria="tr.loop.ryu"><source src="assets/portfolio/ryu-tower-trailer.mp4" type="video/mp4"></video></div>
-          <figcaption>Ryu Tower</figcaption>
-        </figure>
-        <figure>
-          <div class="service-media"><video muted loop controls playsinline preload="none" poster="assets/portfolio/hacienda-affiche-1600.webp" data-loop data-i18n-aria="tr.loop"><source src="assets/portfolio/hacienda-trailer.mp4?v=2" type="video/mp4"></video></div>
-          <figcaption>Hacienda Island</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="etapes" class="wrap section glow glow-left">
-      <div class="section-head"><h2 data-i18n="steps.title">Comment ça se passe</h2></div>
-      <ol class="steps">
-        <li>
-          <h3 data-i18n="pf.s1.t">Votre idée</h3>
-          <p data-i18n="pf.s1.p">Une phrase, un croquis, des photos de référence : on part de ce que vous avez, et de l'usage que vos joueurs en feront.</p>
-        </li>
-        <li>
-          <h3 data-i18n="pf.s2.t">Le plan</h3>
-          <p data-i18n="pf.s2.p">Vous validez la disposition, les dimensions et l'ambiance avant que la modélisation commence.</p>
-        </li>
-        <li>
-          <h3 data-i18n="pf.s3.t">La construction</h3>
-          <p data-i18n="pf.s3.p">Vous suivez l'avancée avec des photos prises en jeu, et vous corrigez en cours de route.</p>
-        </li>
-        <li>
-          <h3 data-i18n="pf.s4.t">La livraison</h3>
-          <p data-i18n="pf.s4.p">Le lieu est testé en jeu, puis livré avec ses scripts et sa notice d'installation.</p>
-        </li>
-      </ol>
     </section>
 
     <section id="catalogue" class="wrap section" hidden>
@@ -202,38 +193,12 @@
       <div class="grid" id="grid"></div>
     </section>
 
-    <section id="qualite" class="wrap section">
-      <div class="section-head"><h2 data-i18n="q.title">Ce qui fait la différence</h2></div>
-      <div class="features">
-        <article>
-          <span class="num">01</span>
-          <h3 data-i18n="q.1.t">Performance mesurée</h3>
-          <p data-i18n="q.1.p">Chaque lieu est testé en jeu et sa fluidité est mesurée avant la livraison.</p>
-        </article>
-        <article>
-          <span class="num">02</span>
-          <h3 data-i18n="q.2.t">Tous les frameworks</h3>
-          <p data-i18n="q.2.p">ESX, QBCore, Qbox, ox ou sans framework : le mapping s'adapte à votre serveur.</p>
-        </article>
-        <article>
-          <span class="num">03</span>
-          <h3 data-i18n="q.3.t">Un suivi du début à la fin</h3>
-          <p data-i18n="q.3.p">Vous validez le plan, vous voyez l'avancée et vous demandez vos corrections en route.</p>
-        </article>
-        <article>
-          <span class="num">04</span>
-          <h3 data-i18n="q.4.t">Support humain</h3>
-          <p data-i18n="q.4.p">Une question, un souci d'installation : ouvrez un ticket sur le Discord.</p>
-        </article>
-      </div>
-    </section>
-
     <section id="faq" class="wrap section">
       <div class="section-head"><h2 data-i18n="faq.title">Questions fréquentes</h2></div>
       <div class="faq">
         <details>
           <summary data-i18n="faq.0.q">Comment commander un mapping, un script ou un trailer ?</summary>
-          <p data-i18n="faq.0.a">Tout se passe sur le Discord : décrivez votre projet, avec quelques images de référence, votre budget et votre date. On en discute avant de commencer.</p>
+          <p data-i18n="faq.0.a">Tout se passe sur le Discord : décrivez votre projet, et on en discute avant de commencer.</p>
         </details>
         <details>
           <summary data-i18n="faq.1.q">Comment je reçois ma commande ?</summary>
@@ -241,7 +206,7 @@
         </details>
         <details>
           <summary data-i18n="faq.2.q">Quels moyens de paiement sont acceptés ?</summary>
-          <p data-i18n="faq.2.a">PayPal ou virement bancaire. Le prix est fixé avec vous sur le Discord avant de commencer.</p>
+          <p data-i18n="faq.2.a">PayPal ou virement bancaire. Le prix est fixé avec vous avant de commencer.</p>
         </details>
         <details>
           <summary data-i18n="faq.3.q">Mon framework est-il compatible ?</summary>
@@ -280,10 +245,10 @@
   <div class="scrim" id="scrim"></div>
 
   <script src="config.js?v=7"></script>
-  <script src="i18n.js?v=18"></script>
+  <script src="i18n.js?v=19"></script>
   <script src="tebex.js?v=6"></script>
-  <script src="projets.js?v=1"></script>
-  <script src="app.js?v=12"></script>
-  <script src="motion.js?v=1"></script>
+  <script src="films.js?v=1"></script>
+  <script src="app.js?v=13"></script>
+  <script src="motion.js?v=2"></script>
 </body>
 </html>

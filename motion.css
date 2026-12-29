@@ -8,12 +8,12 @@
 @keyframes fade { from { opacity: 0; } }
 
 /* Lumière qui suit le curseur sur les cartes */
-.project, .features article, .card { position: relative; }
-.project::after, .features article::after, .card::after {
+.card { position: relative; }
+.card::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s;
   background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(216, 52, 79, .16), transparent 70%);
 }
-.project:hover::after, .features article:hover::after, .card:hover::after { opacity: 1; }
+.card:hover::after { opacity: 1; }
 
 /* Boutons */
 .btn, .basket-btn { transition: transform .4s var(--ease), box-shadow .4s, background-color .3s, border-color .3s, background-size .5s var(--ease); }
@@ -22,12 +22,9 @@
 .btn-ghost:hover { background-size: 100% 100%; border-color: var(--red); }
 
 /* Vignettes : celle qu'on regarde ressort, les autres s'effacent */
-.project-views li, .pf-shot { transition: opacity .4s, transform .5s var(--ease); }
-.view-img { display: block; overflow: hidden; border-radius: 8px; }
-.project-views span { transition: color .3s; }
-.project-views li:hover span { color: var(--text); }
+.pf-shot { transition: opacity .4s, transform .5s var(--ease); }
 @media (hover: hover) {
-  .project-views:hover li:not(:hover), .pf-gallery:hover .pf-shot:not(:hover) { opacity: .5; }
+  .pf-gallery:hover .pf-shot:not(:hover) { opacity: .5; }
 }
 
 .faq summary { transition: color .3s; }
@@ -63,10 +60,9 @@
 
   /* Étapes : la ligne se trace d'un point à l'autre */
   .steps li.in::before { animation: pop .6s var(--ease) var(--d, 0ms) backwards; }
-  .steps li.in::after { transform-origin: left top; animation: trace .9s var(--ease) calc(var(--d, 0ms) + 200ms) backwards; }
+  .steps li:not(:last-child).in::after { transform-origin: left top; animation: trace .9s var(--ease) calc(var(--d, 0ms) + 200ms) backwards; }
   @keyframes pop { from { transform: scale(0); } }
-  @keyframes trace { from { transform: scale(0, 1); } }
-  @media (max-width: 900px) { @keyframes trace { from { transform: scale(1, 0); } } }
+  @keyframes trace { from { transform: scale(1, 0); } }
 
   /* Survol */
   .btn:hover:not(:disabled) { transform: translateY(-2px); }
@@ -75,19 +71,9 @@
   .round-btn:hover, .pill-btn:hover { transform: translateY(-2px); }
   .social { transition: color .2s, transform .4s var(--ease); }
   .social:hover { transform: translateY(-2px) scale(1.08); }
-  .frameworks li { transition: transform .4s var(--ease), border-color .3s, color .3s; }
-  .frameworks li:hover { transform: translateY(-3px); border-color: var(--red); color: var(--text); }
 
-  .project { transition: border-color .4s, transform .6s var(--ease), box-shadow .6s; }
-  .project:hover { transform: translateY(-4px); box-shadow: 0 30px 70px rgba(0, 0, 0, .45); }
-  .project-cover img, .service-media img { transition: scale 1.2s var(--ease); }
-  .project-cover:hover img, .service-media:hover img { transform: none; scale: 1.05; }
-  .view-img img { transition: transform .9s var(--ease); }
-  .project-views li:hover img { transform: scale(1.08); }
-  .pf-shot:hover { transform: translateY(-4px); }
   .pf-cover img { transition: transform 1.2s var(--ease); }
-  .features h3 { transition: transform .5s var(--ease); }
-  .features article:hover h3 { transform: translateX(6px); }
+  .pf-shot:hover { transform: translateY(-4px); }
   .faq summary::after { transition: transform .5s var(--ease); }
   .faq summary:hover::after { transform: scale(1.3); }
   .faq details[open] summary:hover::after { transform: rotate(45deg) scale(1.3); }
@@ -112,9 +98,7 @@
   @supports (animation-timeline: view()) {
     .hero-bg { animation: hero-zoom 14s var(--ease) both, hero-depth linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100vh; }
     .hero-full .hero { animation: hero-leave linear both; animation-timeline: scroll(root); animation-range: 20vh 90vh; }
-    .project-cover img { inset: -7% 0; height: 114%; animation: depth linear both; animation-timeline: view(); }
     @keyframes hero-depth { to { translate: 0 14%; } }
     @keyframes hero-leave { to { opacity: 0; translate: 0 60px; } }
-    @keyframes depth { from { translate: 0 -5%; } to { translate: 0 5%; } }
   }
 }

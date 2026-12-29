@@ -149,9 +149,9 @@
     const id = en.target.id;
     if (id === "faq") setCurrent("help");
     else if (id === "mapping" || id === "trailer") setCurrent(id);
-    else setCurrent(id === "accueil" ? "home" : null);
+    else setCurrent({ accueil: "home", realisations: "portfolio" }[id] || null);
   }), { rootMargin: "-45% 0px -50% 0px" }) : null;
-  ["accueil", "realisations", "mapping", "trailer", "etapes", "catalogue", "qualite", "faq"].forEach((id) => { const el = document.getElementById(id); el && spy?.observe(el); });
+  ["accueil", "realisations", "mapping", "trailer", "catalogue", "faq"].forEach((id) => { const el = document.getElementById(id); el && spy?.observe(el); });
 
   // Recherche
   const panel = $("#search-panel"), input = $("#search-input");
@@ -203,41 +203,36 @@
   });
   document.addEventListener("click", (e) => { if (!e.target.closest(".dropdown, .menu")) closeMenus(); });
 
-  // ---------- Réalisations (projets.js) ----------
-  const txt = (k) => esc(/^(pf|work)\./.test(k) ? T(k) : k);
-  function renderProjects() {
-    const img = (id, view, sizes, alt) => `<img src="assets/portfolio/${id}-${view}-800.webp" srcset="assets/portfolio/${id}-${view}-800.webp 800w, assets/portfolio/${id}-${view}-1600.webp 1600w" sizes="${sizes}" alt="${alt}" width="1600" height="900" loading="lazy" decoding="async">`;
-    $("#projects").innerHTML = (window.PROJETS || []).map((p) => {
-      const url = `portfolio.html#${p.id}`;
-      return `
-      <article class="project">
-        <a href="${url}" class="project-cover" aria-label="${txt(p.nom)}">${img(p.id, p.couverture, "(max-width: 900px) 90vw, 48vw", "")}</a>
-        <div class="project-text">
-          <p class="project-type">${txt(p.type)}</p>
-          <h3>${txt(p.nom)}</h3>
-          <p class="project-line">${txt(p.texte)}</p>
-          ${p.mention ? `<p class="project-line">${txt(p.mention)}</p>` : ""}
-          <dl>${p.infos.map(([k, v]) => `<div><dt>${txt(k)}</dt><dd>${txt(v)}</dd></div>`).join("")}</dl>
-          <a href="${url}" class="btn btn-ghost">${esc(T("work.see"))}</a>
-        </div>
-        <ul class="project-views">${p.vues.map((v) => { const c = txt(`pf.${p.id}.${v}`); return `<li><div class="view-img">${img(p.id, v, "(max-width: 900px) 45vw, 20vw", "")}</div><span>${c}</span></li>`; }).join("")}</ul>
-      </article>`;
-    }).join("");
-    window.Motion?.scan();
-  }
-  renderProjects();
+  // Petit logo du haut : caché tant que le grand est à l'écran
+  const big = document.querySelector(".wordmark");
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => document.body.classList.toggle("at-hero", e.isIntersecting), { rootMargin: "-77px 0px 0px 0px" }).observe(big);
+  else document.body.classList.remove("at-hero");
 
-  // Vidéos en boucle : seulement à l'écran, jamais si le visiteur a réduit les animations
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-    // Un seul film à la fois, même quand plusieurs sont à l'écran
-    const films = [...document.querySelectorAll("[data-loop]")], seen = new Set();
-    films.forEach((v) => v.addEventListener("play", () => films.forEach((o) => o !== v && o.pause())));
-    const vio = new IntersectionObserver((es) => {
-      es.forEach((en) => { if (en.isIntersecting) seen.add(en.target); else { seen.delete(en.target); en.target.pause(); } });
-      if (films.every((v) => v.paused)) films.find((v) => seen.has(v))?.play().catch(() => {});
-    }, { threshold: 0.25 });
-    films.forEach((v) => vio.observe(v));
-  } else document.querySelectorAll("[data-loop]").forEach((v) => (v.controls = true));
+  // Grand écran : un film à la fois, choisi par son nom
+  const tabs = [...document.querySelectorAll(".film-tabs [role=tab]")];
+  const film = (t) => document.getElementById(t.getAttribute("aria-controls")).querySelector("video");
+  const pick = (tab) => {
+    const loud = tabs.some((t) => t !== tab && !film(t).paused && !film(t).muted); // on écoutait déjà : on garde le son
+    show(tab);
+    if (loud) film(tab).play().catch(() => {});
+  };
+  const show = (tab) => tabs.forEach((t) => {
+    const on = t === tab, fig = document.getElementById(t.getAttribute("aria-controls"));
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    fig.hidden = !on;
+    if (!on) fig.querySelector("video").pause();
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      const n = tabs[(i + d + tabs.length) % tabs.length];
+      pick(n); n.focus();
+    });
+  });
 
   // ---------- Démarrage ----------
   (async () => {
@@ -258,7 +253,6 @@
   // Changement de langue : on redessine ce qui est généré par le script
   document.addEventListener("langchange", () => {
     if (DEMO) categories = DEMO_CATEGORIES();
-    renderProjects();
     renderTabs();
     renderGrid();
     renderCart(lastBasket);

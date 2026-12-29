@@ -44,12 +44,6 @@
     if (e.key === "ArrowRight") step(1);
   });
 
-  // Boucles vidéo : seulement à l'écran, jamais si le visiteur a réduit les animations
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.25 });
-    document.querySelectorAll("[data-loop]").forEach((v) => io.observe(v));
-  } else document.querySelectorAll("[data-loop]").forEach((v) => (v.controls = true)); // lecture à la demande
-
   // Menu mobile
   const burger = $("#burger");
   const menu = (o) => { document.body.classList.toggle("menu-open", o); burger.setAttribute("aria-expanded", String(o)); };
