@@ -44,6 +44,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-property: color, background-color, border-color, opacity, box-shadow !important; scroll-behavior: auto !important; }
+  /* Petit glissement du logo et de la capsule : gardé, c'est lui qui évite le saut */
+  .nav-left .logo, .nav-left .socials { transition-property: opacity, transform, visibility !important; }
+  .nav-left .orders { transition-property: width, margin, opacity !important; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -71,6 +74,9 @@
   .round-btn:hover, .pill-btn:hover { transform: translateY(-2px); }
   .social { transition: color .2s, transform .4s var(--ease); }
   .social:hover { transform: translateY(-2px) scale(1.08); }
+  .social-pill:hover { transform: translateY(-1px); }
+  .orders:not(.full)::before { animation: orders-pulse 2.4s ease-in-out infinite; }
+  @keyframes orders-pulse { 50% { opacity: .4; box-shadow: 0 0 0 7px rgba(62, 207, 122, 0); } }
 
   .pf-cover img { transition: transform 1.2s var(--ease); }
   .pf-shot:hover { transform: translateY(-4px); }

@@ -446,11 +446,15 @@ body.gated { overflow: hidden; }
 .steps p { font-size: 16px; color: var(--muted); max-width: 52ch; }
 
 /* Petit logo du haut : il arrive quand le grand a quitté l'écran */
-.nav-left .logo, .nav-sep { transition: opacity .3s, max-width .5s cubic-bezier(.16, 1, .3, 1), margin .5s cubic-bezier(.16, 1, .3, 1), visibility .3s; }
-.nav-left .logo { max-width: 120px; overflow: clip; }
-.nav-left .logo img { max-width: none; }
-.at-hero .nav-left .logo { max-width: 0; margin-right: -18px; opacity: 0; visibility: hidden; }
-.at-hero .nav-sep { opacity: 0; margin-right: -19px; }
+/* Le logo garde sa place : la capsule glisse à côté, le menu ne bouge jamais */
+.nav-left { --logo-w: 79px; --move: .8s cubic-bezier(.6, 0, .2, 1); }
+.nav-left .logo { flex: none; transition: opacity .4s ease .22s, transform var(--move), visibility 0s; }
+.nav-left .nav-sep { flex: none; transition: opacity .4s ease .22s; }
+.nav-left .socials { transition: opacity .35s ease, transform var(--move), visibility 0s; }
+.at-hero .nav-left .logo { opacity: 0; visibility: hidden; transform: translateX(-14px); transition: opacity .2s ease, transform var(--move), visibility 0s .2s; }
+.at-hero .nav-left .nav-sep { opacity: 0; transition: opacity .2s ease; }
+.at-hero .nav-left .socials { transform: translateX(calc(-1 * (var(--logo-w) + 37px))); }
+@media (min-width: 1401px) { .nav-inner { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } }
 
 @keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
 
@@ -470,18 +474,44 @@ body.gated { overflow: hidden; }
   .pf-covers { grid-template-columns: 1fr; margin-top: 40px; }
 }
 
-/* Barre du haut : bouton Discord */
+/* Barre du haut : capsule Discord + disponibilité */
 .social-pill {
-  align-items: center; gap: 9px; height: 42px; padding: 0 18px; border-radius: 999px; color: var(--text);
-  border: 1px solid var(--line-strong); background: rgba(14, 15, 18, .6); font-family: var(--display); font-size: 15px; font-weight: 600;
+  align-items: center; gap: 13px; height: 44px; padding: 4px 18px 4px 4px; border-radius: 999px; color: var(--text);
+  border: 1px solid var(--line-strong); background: #17181d; transition: border-color .25s;
 }
-.social-pill:hover { background: var(--red); border-color: var(--red); }
-@media (max-width: 1400px) { .at-hero .socials { display: flex; } }
-@media (max-width: 480px) { .social-pill { width: 38px; height: 38px; padding: 0; justify-content: center; } .social-pill span { display: none; } }
-
-/* Disponibilité */
-.orders { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; font-size: 14px; color: #c4c4c8; }
+.social-pill:hover { border-color: rgba(216, 52, 79, .7); }
+.pill-tag {
+  display: inline-flex; align-items: center; gap: 8px; height: 100%; padding: 0 14px; border-radius: 999px;
+  background: #2a2b32; font-family: var(--display); font-size: 15px; font-weight: 600; transition: background-color .25s;
+}
+.social-pill:hover .pill-tag { background: var(--red); }
+.orders { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 14px; color: #dcdcdf; }
 .orders::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3ecf7a; box-shadow: 0 0 0 4px rgba(62, 207, 122, .16); }
 .orders.full::before { background: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
-@media (max-width: 1560px) { body:not(.at-hero) .orders { display: none; } }
-@media (max-width: 640px) { .orders { display: none; } }
+/* La capsule se replie sur « Discord » quand le logo arrive : même poids à gauche et à droite du menu */
+.orders { interpolate-size: allow-keywords; overflow: clip; overflow-clip-margin: 6px; transition: width .8s cubic-bezier(.6, 0, .2, 1), margin .8s cubic-bezier(.6, 0, .2, 1), opacity .3s ease; }
+@media (min-width: 1401px) { body:not(.at-hero) .orders { width: 0; margin: 0 -14px 0 -13px; opacity: 0; } }
+@media (min-width: 1401px) and (max-width: 1560px) {
+  .social-pill { gap: 11px; padding-right: 14px; }
+  .pill-tag { padding: 0 11px; font-size: 14px; }
+  .orders { font-size: 13px; }
+  body:not(.at-hero) .orders { margin: 0 -10px 0 -11px; }
+  .orders.full { font-size: 12px; }
+}
+@media (min-width: 1401px) and (max-width: 1480px) { .menu { gap: 16px; } }
+/* Petits écrans : le logo et la capsule se relaient au même endroit */
+@media (max-width: 1400px) {
+  .nav-left { position: relative; }
+  .nav-left .socials { display: flex; position: absolute; left: 0; top: 50%; translate: 0 -50%; }
+  .at-hero .nav-left .socials { transform: none; }
+  body:not(.at-hero) .nav-left .socials { opacity: 0; visibility: hidden; transform: translateX(14px); transition: opacity .2s ease, transform var(--move), visibility 0s .2s; }
+}
+/* Téléphone : l'icône seule, avec le point de couleur */
+@media (max-width: 800px) {
+  .social-pill { position: relative; padding: 0; height: 40px; width: 40px; justify-content: center; }
+  .pill-tag { padding: 0; background: none; }
+  .social-pill:hover .pill-tag { background: none; }
+  .pill-tag span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .orders { display: block; position: absolute; top: 1px; right: 1px; width: 9px; height: 9px; overflow: hidden; border-radius: 50%; text-indent: 20px; }
+  .orders::before { position: absolute; inset: 0; width: 9px; height: 9px; box-shadow: none; }
+}
