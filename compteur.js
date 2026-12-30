@@ -13,7 +13,7 @@
 
   const pf = document.body.dataset.page === "pf";
   const ZONES = pf
-    ? { hacienda: "hacienda", bureau: "ryu", contact: "contact" }
+    ? { videos: "courts", hacienda: "hacienda", bureau: "ryu", contact: "contact" }
     : { accueil: "accueil", realisations: "realisations", mapping: "mapping", trailer: "trailers", faq: "aide" };
   const boites = Object.entries(ZONES).map(([id, nom]) => [document.getElementById(id), nom]).filter(([el]) => el);
   const zone = () => {
@@ -27,7 +27,7 @@
 
   let temps = {}, actions = [], nouvelle = true, derniereZone = null, vu = Date.now(), lu = 0, hate = 0;
   const deja = new Set();
-  let film = null; // trailer vraiment écouté ou lancé, en ce moment
+  let film = null, ecran = null; // vidéo vraiment écoutée ou lancée en ce moment, et le lecteur qui la montre
 
   function envoyer(fini) {
     if (refuse) return;
@@ -57,28 +57,30 @@
 
   // Trailers. Un film qui démarre tout seul sans le son ne compte pas : il faut l'avoir lancé, ou avoir mis le son.
   // Écoute en capture : on passe avant films.js, qui efface sa marque « _auto ».
-  const films = new WeakMap();
-  const nomFilm = (v) => (/ryu/.test(v.currentSrc || v.querySelector("source")?.src || "") ? "ryu" : "hacienda");
-  const etat = (v) => films.get(v) ?? films.set(v, { vues: new Set(), lance: false }).get(v);
+  // Suivi par nom de vidéo : les vidéos courtes passent toutes dans le même lecteur.
+  const films = new Map();
+  const nomFilm = (v) => /\/(court-[a-z]+|ryu|hacienda)[^/]*\.mp4/.exec(v.src || v.currentSrc || v.querySelector("source")?.src || "")?.[1];
+  const etat = (v) => { const n = nomFilm(v); return films.get(n) ?? films.set(n, { vues: new Set(), lance: false }).get(n); };
   function suivre(v) {
     const e = etat(v), n = nomFilm(v);
     if (!e.lance) return;
-    film = v.paused ? null : n;
+    film = v.paused ? null : n; ecran = v;
     agir("film-lance", n);
     const part = e.vues.size / 20;
+    if (n.startsWith("court-")) { if (part >= 0.95) agir("film-fin", n); return; } // si courtes qu'on note seulement : lancée, vue en entier
     if (part >= 0.25) agir("film-25", n);
     if (part >= 0.5) agir("film-50", n);
     if (part >= 0.75) agir("film-75", n);
     if (part >= 0.95) agir("film-fin", n);
   }
-  const sur = (type, f) => document.addEventListener(type, (e) => e.target instanceof HTMLVideoElement && e.target.hasAttribute("data-loop") && f(e.target), true); // les vidéos courtes ne sont pas des trailers
-  sur("play", (v) => { if (!v._auto) { etat(v).lance = true; suivre(v); } });
-  sur("volumechange", (v) => { if (!v.muted && v.volume > 0 && !v.paused) { etat(v).lance = true; suivre(v); } });
-  sur("pause", (v) => { if (film === nomFilm(v)) film = null; });
+  const sur = (type, f) => document.addEventListener(type, (e) => e.target instanceof HTMLVideoElement && f(e.target), true);
+  sur("play", (v) => { if (!v._auto && nomFilm(v)) { etat(v).lance = true; suivre(v); } });
+  sur("volumechange", (v) => { if (nomFilm(v) && !v.muted && v.volume > 0 && !v.paused) { etat(v).lance = true; suivre(v); } });
+  ["pause", "emptied"].forEach((t) => sur(t, (v) => { if (v === ecran) film = null; })); // emptied : vidéo fermée ou remplacée
   sur("timeupdate", (v) => {
-    if (v.paused || !v.duration) return;
+    if (v.paused || !v.duration || !nomFilm(v)) return;
     etat(v).vues.add(Math.min(19, Math.floor((v.currentTime / v.duration) * 20)));
-    if (etat(v).lance && !v.muted && v.volume > 0) agir("film-son", nomFilm(v));
+    if (etat(v).lance && !v.muted && v.volume > 0 && !nomFilm(v).startsWith("court-")) agir("film-son", nomFilm(v)); // les courtes démarrent toujours avec le son
     suivre(v);
   });
 
