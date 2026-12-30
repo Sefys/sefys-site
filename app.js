@@ -148,10 +148,10 @@
     if (!en.isIntersecting) return;
     const id = en.target.id;
     if (id === "faq") setCurrent("help");
-    else if (id === "mapping" || id === "trailer") setCurrent(id);
+    else if (["mapping", "trailer", "partenaire"].includes(id)) setCurrent(id);
     else setCurrent({ accueil: "home", realisations: "portfolio" }[id] || null);
   }), { rootMargin: "-45% 0px -50% 0px" }) : null;
-  ["accueil", "realisations", "mapping", "trailer", "catalogue", "faq"].forEach((id) => { const el = document.getElementById(id); el && spy?.observe(el); });
+  ["accueil", "realisations", "mapping", "trailer", "partenaire", "catalogue", "faq"].forEach((id) => { const el = document.getElementById(id); el && spy?.observe(el); });
 
   // Recherche
   const panel = $("#search-panel"), input = $("#search-input");

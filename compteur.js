@@ -14,7 +14,7 @@
   const pf = document.body.dataset.page === "pf";
   const ZONES = pf
     ? { videos: "courts", hacienda: "hacienda", bureau: "ryu", contact: "contact" }
-    : { accueil: "accueil", realisations: "realisations", mapping: "mapping", trailer: "trailers", faq: "aide" };
+    : { accueil: "accueil", realisations: "realisations", mapping: "mapping", trailer: "trailers", partenaire: "partenaire", faq: "aide" };
   const boites = Object.entries(ZONES).map(([id, nom]) => [document.getElementById(id), nom]).filter(([el]) => el);
   const zone = () => {
     const y = innerHeight / 2;
@@ -90,7 +90,8 @@
     const a = e.target.closest?.("a, .pf-shot");
     if (!a) return;
     if (a.matches(".pf-shot")) { const m = /portfolio\/((?:hacienda|bureau)-fiche-[a-z]+)-/.exec(a.querySelector("img")?.src || ""); if (m) agir("image", m[1]); return; }
-    if (/^https:\/\/discord\.(gg|com)\//.test(a.href)) agir("discord", ou(a));
+    // Le Discord du partenaire n'est pas le nôtre : il ne compte pas comme un départ vers le nôtre
+    if (/^https:\/\/discord\.(gg|com)\//.test(a.href) && !a.closest("#partenaire")) agir("discord", ou(a));
     if (a.matches(".btn") && (/#contact$/.test(a.getAttribute("href") || "") || a.matches("[data-discord]"))) agir("demande", ou(a));
   }, true);
 

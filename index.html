@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="stylesheet" href="motion.css?v=4">
 </head>
 <body class="at-hero">
@@ -54,6 +54,7 @@
         <a href="portfolio.html" data-nav="portfolio" data-i18n="nav.portfolio">Portfolio</a>
         <a href="#mapping" data-nav="mapping" data-i18n="nav.mapping">Mapping et script sur mesure</a>
         <a href="#trailer" data-nav="trailer" data-i18n="nav.trailer">Trailer</a>
+        <a href="#partenaire" data-nav="partenaire" data-i18n="nav.partner">Partenariat</a>
         <a href="#faq" data-nav="help" data-i18n="nav.help">Aide</a>
       </nav>
 
@@ -186,6 +187,63 @@
       </div>
     </section>
 
+    <!-- Partenaire. Une création de plus dans la vitrine : une ligne <li>, ses deux images dans assets/partenaire, son texte pt.p.* dans i18n.js -->
+    <section id="partenaire" class="wrap section glow">
+      <div class="pt-head">
+        <div class="service-text">
+          <h2 data-i18n="pt.title">Notre partenaire</h2>
+          <p class="lead" data-i18n="pt.lead">Vasla Studio crée ses propres scripts FiveM et distribue nos mappings. Hacienda Island et Ryu Tower sont ouverts sur son serveur d'essai : visitez-les en jeu avant de vous décider.</p>
+        </div>
+        <div class="pt-test">
+          <img class="pt-logo" src="assets/partenaire/vasla-studio.webp" width="610" height="120" alt="Vasla Studio" loading="lazy">
+          <p data-i18n="pt.hint">Dans FiveM, appuyez sur F8 et collez cette ligne :</p>
+          <div class="pt-cmd"><code>connect play.vasla-studio.com</code><button id="pt-copy" data-i18n="pt.copy">Copier</button></div>
+          <div class="hero-actions">
+            <a href="fivem://connect/play.vasla-studio.com" class="btn btn-primary pt-join" data-i18n="pt.join">Rejoindre le serveur d'essai</a>
+            <a href="https://vasla-studio.com/fr/" data-vasla="" class="btn btn-ghost" target="_blank" rel="noopener" data-i18n="pt.site">Son site</a>
+            <a href="https://discord.gg/nv9ERZepje" class="btn btn-ghost" target="_blank" rel="noopener" data-i18n="pt.discord">Son Discord</a>
+          </div>
+        </div>
+      </div>
+      <div class="pt-show" id="pt-show">
+        <h3 data-i18n="pt.show">Ses créations à découvrir</h3>
+        <ul>
+          <li class="on"><a href="https://vasla-studio.com/fr/scripts/triumvirat-hq/" data-vasla="scripts/triumvirat-hq/" target="_blank" rel="noopener">
+            <img loading="lazy" src="assets/partenaire/triumvirat-hq-640.webp" srcset="assets/partenaire/triumvirat-hq-640.webp 640w, assets/partenaire/triumvirat-hq-1280.webp 1280w" sizes="(max-width: 900px) 74vw, 50vw" width="1280" height="720" alt="">
+            <strong>Triumvirat HQ</strong><span data-i18n="pt.p.hq">Quartier général</span>
+          </a></li>
+          <li><a href="https://vasla-studio.com/fr/scripts/neural-dive/" data-vasla="scripts/neural-dive/" target="_blank" rel="noopener">
+            <img loading="lazy" src="assets/partenaire/neural-dive-640.webp" srcset="assets/partenaire/neural-dive-640.webp 640w, assets/partenaire/neural-dive-1280.webp 1280w" sizes="(max-width: 900px) 74vw, 50vw" width="1280" height="720" alt="">
+            <strong>Neural Dive</strong><span data-i18n="pt.p.dive">Plongée virtuelle</span>
+          </a></li>
+          <li><a href="https://vasla-studio.com/fr/scripts/playable-pianos/" data-vasla="scripts/playable-pianos/" target="_blank" rel="noopener">
+            <img loading="lazy" src="assets/partenaire/playable-pianos-640.webp" srcset="assets/partenaire/playable-pianos-640.webp 640w, assets/partenaire/playable-pianos-1280.webp 1280w" sizes="(max-width: 900px) 74vw, 50vw" width="1280" height="720" alt="">
+            <strong>Playable Pianos</strong><span data-i18n="pt.p.piano">Musique en jeu</span>
+          </a></li>
+          <li><a href="https://vasla-studio.com/fr/scripts/underground-bunker/" data-vasla="scripts/underground-bunker/" target="_blank" rel="noopener">
+            <img loading="lazy" src="assets/partenaire/underground-bunker-640.webp" srcset="assets/partenaire/underground-bunker-640.webp 640w, assets/partenaire/underground-bunker-1280.webp 1280w" sizes="(max-width: 900px) 74vw, 50vw" width="1280" height="720" alt="">
+            <strong>Underground Bunker</strong><span data-i18n="pt.p.bunker">Base secrète</span>
+          </a></li>
+          <li><a href="https://vasla-studio.com/fr/scripts/t34-tank/" data-vasla="scripts/t34-tank/" target="_blank" rel="noopener">
+            <img loading="lazy" src="assets/partenaire/t34-tank-640.webp" srcset="assets/partenaire/t34-tank-640.webp 640w, assets/partenaire/t34-tank-1280.webp 1280w" sizes="(max-width: 900px) 74vw, 50vw" width="1280" height="720" alt="">
+            <strong>T-34-85 Tank</strong><span data-i18n="pt.p.tank">Véhicule</span>
+          </a></li>
+          <li><a href="https://vasla-studio.com/fr/scripts/cyborg-ped/" data-vasla="scripts/cyborg-ped/" target="_blank" rel="noopener">
+            <img loading="lazy" src="assets/partenaire/cyborg-ped-640.webp" srcset="assets/partenaire/cyborg-ped-640.webp 640w, assets/partenaire/cyborg-ped-1280.webp 1280w" sizes="(max-width: 900px) 74vw, 50vw" width="1280" height="720" alt="">
+            <strong>Cyborg Ped</strong><span data-i18n="pt.p.cyborg">Personnage</span>
+          </a></li>
+          <li><a href="https://vasla-studio.com/fr/scripts/vertical-ad-beams/" data-vasla="scripts/vertical-ad-beams/" target="_blank" rel="noopener">
+            <img loading="lazy" src="assets/partenaire/vertical-ad-beams-640.webp" srcset="assets/partenaire/vertical-ad-beams-640.webp 640w, assets/partenaire/vertical-ad-beams-1280.webp 1280w" sizes="(max-width: 900px) 74vw, 50vw" width="1280" height="720" alt="">
+            <strong>Vertical Ad Beams</strong><span data-i18n="pt.p.beams">Pub holographique</span>
+          </a></li>
+          <li><a href="https://vasla-studio.com/fr/scripts/race-and-chase-pinball/" data-vasla="scripts/race-and-chase-pinball/" target="_blank" rel="noopener">
+            <img loading="lazy" src="assets/partenaire/race-and-chase-pinball-640.webp" srcset="assets/partenaire/race-and-chase-pinball-640.webp 640w, assets/partenaire/race-and-chase-pinball-1280.webp 1280w" sizes="(max-width: 900px) 74vw, 50vw" width="1280" height="720" alt="">
+            <strong>Race and Chase</strong><span data-i18n="pt.p.pinball">Flippers jouables</span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
     <section id="catalogue" class="wrap section" hidden>
       <div class="section-head">
         <h2 data-i18n="cat.title">Catalogue</h2>
@@ -247,11 +305,12 @@
   <div class="scrim" id="scrim"></div>
 
   <script src="config.js?v=8"></script>
-  <script src="i18n.js?v=24"></script>
+  <script src="i18n.js?v=25"></script>
   <script src="tebex.js?v=6"></script>
   <script src="films.js?v=1"></script>
-  <script src="app.js?v=14"></script>
-  <script src="motion.js?v=2"></script>
-  <script src="compteur.js?v=3"></script>
+  <script src="app.js?v=15"></script>
+  <script src="partenaire.js?v=1"></script>
+  <script src="motion.js?v=3"></script>
+  <script src="compteur.js?v=4"></script>
 </body>
 </html>
