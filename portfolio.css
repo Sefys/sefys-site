@@ -33,6 +33,19 @@
 .pf-fiches .pf-shot span { font-size: 15px; color: #b4b5bb; }
 @media (max-width: 760px) { .pf-fiches .pf-shot, .pf-fiches .pf-shot:nth-child(-n+2) { grid-column: 1 / -1; } }
 
+/* Vidéos courtes : quatre petites vignettes verticales à droite du titre */
+.pf-videos { padding-block: 72px; }
+.pf-videos .pf-intro { margin-bottom: 0; align-items: center; }
+.pf-videos .pf-intro p { margin-top: 18px; max-width: 34ch; }
+.pf-shorts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.pf-short { display: block; text-align: left; }
+.pf-short img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; display: block; border-radius: 10px; background: var(--surface); transition: filter .25s; }
+.pf-short span { display: block; margin-top: 10px; font-size: 14px; color: #b4b5bb; transition: color .2s; }
+.pf-short small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+.pf-short small::before { content: ""; display: inline-block; margin-right: 6px; border-left: 7px solid var(--red); border-block: 4.5px solid transparent; }
+.pf-short:hover img { filter: brightness(1.12); }
+.pf-short:hover span { color: var(--text); }
+
 /* Contact */
 .pf-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
 .pf-contact .btn { margin-top: 32px; }
@@ -44,6 +57,9 @@
 .pf-view { margin: auto; border: 0; padding: 0; width: min(1600px, 94vw); max-width: none; background: transparent; color: var(--text); }
 .pf-view::backdrop { background: rgba(8, 9, 11, .94); }
 .pf-view img { display: block; width: 100%; max-height: 82vh; object-fit: contain; }
+.pf-view.film { width: min(94vw, calc(80vh * 9 / 16)); }
+.pf-view video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: var(--radius); background: #000; }
+.pf-view [hidden] { display: none; }
 .pf-view-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; }
 .pf-view-bar > div { display: flex; gap: 8px; }
 .pf-view .round-btn { font-size: 18px; line-height: 1; }
@@ -57,6 +73,9 @@
   .pf-shot, .pf-shot:nth-child(-n+2) { grid-column: span 3; }
 }
 @media (max-width: 560px) {
+  /* Une seule rangée qui glisse au doigt : la suivante dépasse, on voit qu'il y en a d'autres */
+  .pf-shorts { grid-template-columns: repeat(4, 38vw); gap: 12px; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 20px; scrollbar-width: none; }
+  .pf-short { scroll-snap-align: start; }
   .pf-nav-cta { display: none; }
   .wrap { margin-inline: 20px; }
 }

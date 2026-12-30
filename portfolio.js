@@ -27,19 +27,34 @@
   // Visionneuse
   const view = $("#pf-view");
   let list = [], at = 0;
+  const img = $("#pf-view-img"), film = $("#pf-view-film");
+  const stop = () => { film.pause(); film.removeAttribute("src"); film.load(); }; // coupe aussi le téléchargement
   function show() {
     const s = list[at];
-    $("#pf-view-img").src = `${s.src}-1600.webp`;
-    $("#pf-view-img").alt = T(s.key);
+    view.classList.toggle("film", !!s.film);
+    img.hidden = !!s.film; film.hidden = !s.film;
+    if (s.film) { film.poster = `${s.src}.webp`; film.src = `${s.src}.mp4`; film.play().catch(() => {}); }
+    else { img.src = `${s.src}-1600.webp`; img.alt = T(s.key); }
     $("#pf-view-cap").textContent = T(s.key);
   }
-  function open(l, i) { list = l; at = i; show(); view.showModal(); }
+  function open(l, i) {
+    list = l; at = i;
+    if (l[i].film) document.querySelectorAll("[data-loop]").forEach((v) => v.pause());
+    view.showModal(); show();
+  }
+  view.addEventListener("close", () => { if (film.hasAttribute("src")) stop(); });
+
+  // Vidéos courtes : ouvertes dans la même visionneuse, avec le son
+  const courts = [...document.querySelectorAll("[data-film]")];
+  const films = courts.map((b) => ({ film: true, src: `assets/portfolio/court-${b.dataset.film}`, key: `pf.v.${b.dataset.film}` }));
+  courts.forEach((b, i) => b.addEventListener("click", () => open(films, i)));
   const step = (d) => { at = (at + d + list.length) % list.length; show(); };
   $("#pf-prev").addEventListener("click", () => step(-1));
   $("#pf-next").addEventListener("click", () => step(1));
   $("#pf-close").addEventListener("click", () => view.close());
   view.addEventListener("click", (e) => e.target === view && view.close());
   view.addEventListener("keydown", (e) => {
+    if (e.target === film) return; // les flèches avancent dans la vidéo
     if (e.key === "ArrowLeft") step(-1);
     if (e.key === "ArrowRight") step(1);
   });

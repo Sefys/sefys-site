@@ -71,7 +71,7 @@
     if (part >= 0.75) agir("film-75", n);
     if (part >= 0.95) agir("film-fin", n);
   }
-  const sur = (type, f) => document.addEventListener(type, (e) => e.target instanceof HTMLVideoElement && f(e.target), true);
+  const sur = (type, f) => document.addEventListener(type, (e) => e.target instanceof HTMLVideoElement && e.target.hasAttribute("data-loop") && f(e.target), true); // les vidéos courtes ne sont pas des trailers
   sur("play", (v) => { if (!v._auto) { etat(v).lance = true; suivre(v); } });
   sur("volumechange", (v) => { if (!v.muted && v.volume > 0 && !v.paused) { etat(v).lance = true; suivre(v); } });
   sur("pause", (v) => { if (film === nomFilm(v)) film = null; });

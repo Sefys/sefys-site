@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=21">
-  <link rel="stylesheet" href="portfolio.css?v=4">
+  <link rel="stylesheet" href="portfolio.css?v=5">
   <link rel="stylesheet" href="motion.css?v=4">
 </head>
 <body data-page="pf">
@@ -59,6 +59,21 @@
         <a href="#bureau" class="pf-cover">
           <img src="assets/portfolio/bureau-miniature-1600.webp" srcset="assets/portfolio/bureau-miniature-800.webp 800w, assets/portfolio/bureau-miniature-1600.webp 1600w" sizes="(max-width: 760px) 90vw, 42vw" width="1600" height="900" alt="Ryu Tower">
         </a>
+      </div>
+    </section>
+
+    <section id="videos" class="wrap section pf-videos">
+      <div class="pf-intro">
+        <div>
+          <h2 data-i18n="pf.v.title">Vidéos courtes</h2>
+          <p data-i18n="pf.v.text">Un mapping, un pack d'armes, un trailer : l'essentiel en moins d'une minute.</p>
+        </div>
+        <div class="pf-shorts">
+          <button class="pf-short" data-film="mapping"><img src="assets/portfolio/court-mapping.webp" width="540" height="960" alt=""><span data-i18n="pf.v.mapping">Mapping</span><small>0:27</small></button>
+          <button class="pf-short" data-film="armes"><img src="assets/portfolio/court-armes.webp" width="540" height="960" alt=""><span data-i18n="pf.v.armes">Pack d'armes</span><small>0:30</small></button>
+          <button class="pf-short" data-film="trailer"><img src="assets/portfolio/court-trailer.webp" width="540" height="960" alt=""><span data-i18n="pf.v.trailer">Trailer</span><small>0:40</small></button>
+          <button class="pf-short" data-film="parking"><img src="assets/portfolio/court-parking.webp" width="540" height="960" alt=""><span data-i18n="pf.v.parking">Le parking</span><small>0:21</small></button>
+        </div>
       </div>
     </section>
 
@@ -129,6 +144,7 @@
 
   <dialog class="pf-view" id="pf-view">
     <img id="pf-view-img" alt="">
+    <video id="pf-view-film" controls playsinline hidden></video>
     <div class="pf-view-bar">
       <p id="pf-view-cap"></p>
       <div>
@@ -140,10 +156,10 @@
   </dialog>
 
   <script src="config.js?v=8"></script>
-  <script src="i18n.js?v=22"></script>
+  <script src="i18n.js?v=23"></script>
   <script src="films.js?v=1"></script>
-  <script src="portfolio.js?v=4"></script>
+  <script src="portfolio.js?v=5"></script>
   <script src="motion.js?v=2"></script>
-  <script src="compteur.js?v=1"></script>
+  <script src="compteur.js?v=2"></script>
 </body>
 </html>
