@@ -7,6 +7,6 @@ window.SEFYS = {
   TEBEX_TOKEN: "15krh-fd6f5a01210c8d7f76c002aa3eb1eac4644638f7", // jeton public (vide = mode démo)
   DISCORD_URL: "https://discord.gg/7bcbFhtcYS", // lien d'invitation Discord (icône cachée si vide)
   YOUTUBE_URL: "",            // lien de la chaîne YouTube (icône cachée si vide)
-  TERMS_URL: "",              // page CGV
+  TERMS_URL: "conditions.html", // page CGV
   CURRENCY: "EUR",
 };

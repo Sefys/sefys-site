@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conditions de commande — sefys studio</title>
+  <meta name="description" content="Prix, droits, retouches et remboursements pour une commande chez sefys studio.">
+  <meta name="theme-color" content="#0e0f12">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Conditions de commande — sefys studio">
+  <meta property="og:description" content="Prix, droits, retouches et remboursements pour une commande chez sefys studio.">
+  <meta property="og:url" content="https://sefys-shop.com/conditions.html">
+  <meta property="og:image" content="https://sefys-shop.com/assets/portfolio/partage.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="portfolio.css?v=5">
+  <style>
+    .cf { max-width: 760px; padding-top: 150px; padding-bottom: 90px; }
+    .cf section { margin-top: 38px; }
+    .cf h2 { font-size: 21px; margin-bottom: 10px; }
+    .cf section p { color: var(--muted); line-height: 1.65; }
+    .cf .btn { margin-top: 16px; }
+  </style>
+</head>
+<body data-page="cg">
+  <header class="nav" id="top">
+    <div class="wrap nav-inner">
+      <div class="nav-left">
+        <a href="./" class="logo" aria-label="sefys studio"><img src="assets/logo-wordmark.png?v=3" alt="sefys studio" width="808" height="408"></a>
+      </div>
+      <nav class="menu" id="menu">
+        <a href="./" data-i18n="nav.home">Accueil</a>
+        <a href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a>
+        <a href="./#mapping" data-i18n="nav.mapping">Mapping et script sur mesure</a>
+        <a href="./#trailer" data-i18n="nav.trailer">Trailer</a>
+        <a href="./#partenaire" data-i18n="nav.partner">Partenariat</a>
+        <a href="./#faq" data-i18n="nav.help">Aide</a>
+      </nav>
+      <div class="nav-right">
+        <div class="pf-lang" role="group" data-i18n-aria="lang.switch">
+          <button data-lang-btn="fr">FR</button>
+          <button data-lang-btn="en">EN</button>
+        </div>
+        <a href="portfolio.html#contact" class="btn btn-primary pf-nav-cta" data-i18n="pf.cta">Faire une demande</a>
+        <button class="round-btn burger" id="burger" data-i18n-aria="nav.menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap cf">
+      <h1 class="pf-title" data-i18n="cg.title">Conditions de commande</h1>
+      <section>
+        <h2 data-i18n="cg.1.t">Le prix</h2>
+        <p data-i18n="cg.1.p">Il est fixé avec vous avant de commencer. La moitié est réglée au lancement, l'autre à la livraison, par PayPal ou virement bancaire.</p>
+      </section>
+      <section>
+        <h2 data-i18n="cg.2.t">Les droits</h2>
+        <p data-i18n="cg.2.p">En formule non exclusive, nous gardons les droits et pouvons revendre le mapping. En formule exclusive, il n'est vendu qu'à vous. Dans les deux cas, vous ne pouvez ni le revendre ni le partager.</p>
+      </section>
+      <section>
+        <h2 data-i18n="cg.3.t">Les retouches</h2>
+        <p data-i18n="cg.3.p">Elles sont gratuites tant que le projet est en cours. Une demande faite longtemps après la livraison peut être payante.</p>
+      </section>
+      <section>
+        <h2 data-i18n="cg.4.t">Les remboursements</h2>
+        <p data-i18n="cg.4.p">Une création sur mesure n'est pas remboursée une fois commencée, sauf si nous ne pouvons pas la livrer. En cas de problème, nous corrigeons.</p>
+      </section>
+      <section>
+        <h2 data-i18n="cg.5.t">Nous contacter</h2>
+        <p data-i18n="cg.5.p">Ouvrez un ticket sur notre Discord.</p>
+        <a href="#" class="btn btn-ghost" id="cg-discord" target="_blank" rel="noopener" data-i18n="cf.6.btn">Ouvrir le Discord</a>
+      </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a href="./" class="logo small" aria-label="sefys studio"><img src="assets/logo-wordmark.png?v=3" alt="sefys studio" width="808" height="408"></a>
+      <p class="muted" data-i18n="footer.legal">Site non affilié à Rockstar Games ni à Cfx.re.</p>
+      <nav class="links small"><a href="conditions.html" data-i18n="footer.terms">CGV</a> <a href="confidentialite.html" data-i18n="footer.privacy">Confidentialité</a></nav>
+    </div>
+  </footer>
+
+  <script src="config.js?v=9"></script>
+  <script src="i18n.js?v=27"></script>
+  <script src="compteur.js?v=4"></script>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      $("cg-discord").href = window.SEFYS.DISCORD_URL;
+      const burger = $("burger");
+      const menu = (o) => { document.body.classList.toggle("menu-open", o); burger.setAttribute("aria-expanded", String(o)); };
+      burger.addEventListener("click", (e) => { e.stopPropagation(); menu(!document.body.classList.contains("menu-open")); });
+      document.addEventListener("click", (e) => { if (!e.target.closest(".menu") || e.target.closest(".menu a")) menu(false); });
+    })();
+  </script>
+</body>
+</html>
