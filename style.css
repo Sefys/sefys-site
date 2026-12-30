@@ -577,3 +577,5 @@ body.gated { overflow: hidden; }
   .pt-cmd code { font-size: 12px; }
   .pt-cmd button { min-width: 70px; padding: 0 10px; }
 }
+/* Colonne étroite : le type passe sous le nom */
+@media (min-width: 901px) and (max-width: 1280px) { .pt-show li a { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; } .pt-show strong { line-height: 1.3; } .pt-show li span { max-width: 100%; font-size: 13px; line-height: 1.3; } }
