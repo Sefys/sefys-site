@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=24">
   <link rel="stylesheet" href="motion.css?v=4">
 </head>
 <body class="at-hero">
@@ -109,6 +109,23 @@
       <p class="lead" data-i18n="hero.lead">Nous construisons le lieu qu'il manque à votre serveur, nous écrivons les scripts qui le font vivre, et nous tournons en jeu la vidéo qui donne envie d'y entrer.</p>
       <div class="hero-actions">
         <a href="#realisations" class="btn btn-primary" data-i18n="hero.cta">Voir nos réalisations</a>
+      </div>
+      <!-- Giveaway : dates et liens dans config.js -->
+      <div class="gw" id="giveaway" hidden>
+        <a class="gw-card" id="gw-link" href="#" target="_blank" rel="noopener">
+          <span class="gw-live" data-i18n="gw.live">Giveaway en cours</span>
+          <strong class="gw-prize" data-i18n="gw.prize">Gagnez une map sur mesure</strong>
+          <span class="gw-sub" data-i18n="gw.sub">15 x 15 m, sur un niveau, construite pour votre serveur.</span>
+          <span class="gw-clock" aria-hidden="true">
+            <span><b data-u="d">00</b><i data-i18n="gw.d">jours</i></span>
+            <span><b data-u="h">00</b><i data-i18n="gw.h">heures</i></span>
+            <span><b data-u="m">00</b><i data-i18n="gw.m">min</i></span>
+            <span><b data-u="s">00</b><i data-i18n="gw.s">sec</i></span>
+          </span>
+          <span class="btn btn-primary gw-btn"><span data-i18n="gw.cta">Participer gratuitement</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="gw-date" id="gw-date"></span>
+        </a>
+        <a class="gw-member" id="gw-member" href="#" target="_blank" rel="noopener" data-i18n="gw.member" hidden>Déjà sur le Discord ? Ouvrir le message</a>
       </div>
       </div>
     </section>
@@ -304,11 +321,12 @@
   </aside>
   <div class="scrim" id="scrim"></div>
 
-  <script src="config.js?v=9"></script>
-  <script src="i18n.js?v=27"></script>
+  <script src="config.js?v=10"></script>
+  <script src="i18n.js?v=28"></script>
   <script src="tebex.js?v=6"></script>
   <script src="films.js?v=1"></script>
   <script src="app.js?v=15"></script>
+  <script src="giveaway.js?v=1"></script>
   <script src="partenaire.js?v=1"></script>
   <script src="motion.js?v=3"></script>
   <script src="compteur.js?v=4"></script>
