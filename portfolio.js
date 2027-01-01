@@ -42,7 +42,7 @@
     if (l[i].film) document.querySelectorAll("[data-loop]").forEach((v) => v.pause());
     view.showModal(); show();
   }
-  view.addEventListener("close", () => { if (film.hasAttribute("src")) stop(); });
+  view.addEventListener("close", () => { if (!view.open && film.hasAttribute("src")) stop(); }); // signal parfois tardif : une autre vidéo est peut-être déjà ouverte
 
   // Vidéos courtes : ouvertes dans la même visionneuse, avec le son
   const courts = [...document.querySelectorAll("[data-film]")];
